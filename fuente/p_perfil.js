@@ -15,6 +15,7 @@ function renderPerfil(m){
     <label>Dirección Regional</label><input data-col="${esc(col)}" data-k="dre" value="${esc(I.dre)}" placeholder="Dirección Regional de Educación de …">
     <label>UGEL</label><input data-col="${esc(col)}" data-k="ugel" value="${esc(I.ugel)}" placeholder="UGEL …">
     <label>Lugar (ciudad o distrito)</label><input data-col="${esc(col)}" data-k="lugar" value="${esc(I.lugar)}" placeholder="Ej.: Chontalí">
+    <label>Inicio de clases</label><input type="date" data-col="${esc(col)}" data-k="ini" value="${esc(I.ini||(new Date().getFullYear()+'-03-02'))}">
     <label>Código modular</label><input data-col="${esc(col)}" data-k="cm" inputmode="numeric" value="${esc(I.cm||'')}"></div>`}).join('')}
   <p class="mini">Sus datos quedan solo en este dispositivo.</p></div>`;
 }
