@@ -143,3 +143,5 @@ table.pdm td{font-size:12px;vertical-align:top}.lnk{border:0;background:none;col
 
 #obQ{width:100%;margin:6px 0 8px}.obn{background:var(--tile);border:1px dashed var(--band);border-radius:12px;padding:10px;margin-bottom:10px}.obn span{font-weight:700;font-size:14px}.obn small{color:var(--mut)}.obn .btn.pos{color:var(--ok)}
 .ib.nw{border-style:dashed;color:var(--band);background:transparent}
+.npb{width:100%;min-height:38px;border-radius:10px;border:1px solid var(--line);background:#fdf2f6;color:#9d174d;font:600 13px/1.2 inherit;padding:6px 8px;text-align:left}
+.npb.ju{background:#f3f4f6;color:#374151}

@@ -21,9 +21,9 @@ function SEED(){
       {id:'c5',aula:'a3',area:'ept',dias:[2,4],ini:'11:30',fin:'13:00'},
       {id:'c6',aula:'a4',area:'ept',dias:[2,4],ini:'13:00',fin:'14:30'}
     ],
-    cat:CAT0.map(x=>({...x})),uso:{},inc:[],asis:{},ev:{},cd:{},perSel:{},comp:{},evd:[],pd:[],xar:{},xco:{},xac:{},xcap:{},cfg:{calc:'prom'},clase:null,seedCD:1};
+    cat:CAT0.map(x=>({...x})),uso:{},inc:[],asis:{},asisD:{},ev:{},cd:{},perSel:{},comp:{},evd:[],pd:[],xar:{},xco:{},xac:{},xcap:{},cfg:{calc:'prom'},clase:null,seedCD:1};
   const AU={a1,a2,a3,a4},P=['A','A','B','A','AD','B','A','C','A','B','A','AD','B','A'];
-  let sDay=12;const ses=(cl,co,u,tit,cap,crit,al,f)=>{const cr=crit.map(t=>({id:uid(),t})),m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};cr.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k.id]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo:'cot',caps:[cap],crit:cr,m,ob:{},ts:Date.now()-(sDay-=3)*864e5})};
+  let sDay=15;const ses=(cl,co,u,tit,cap,crit,al,f,ev,np,ob)=>{const cr=crit.map(t=>({id:uid(),t})),m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};cr.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k.id]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,ev:ev||'ses',tipo:'cot',caps:[cap],crit:cr,m,np:np||{},ob:ob||{},ts:Date.now()-(sDay-=3)*864e5})};
   const ev=(cl,co,u,tit,tipo,caps,al,f,ts)=>{const m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};caps.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo,caps,m,ob:{},ts:ts||Date.now()})};
   S.clases.forEach((c,ci)=>{const a=AU[c.aula],cur=perDef(a),U=unis(a);
     (c.cs||CUR.ar[c.area].c).forEach((co,j)=>{const caps=(CAP[co]||[]).map((t,i)=>co+'.'+i);
@@ -42,6 +42,9 @@ function SEED(){
   ses(['c1'],'cant',u1,'Sesión 1: Ofertas del mercado, descuentos y porcentajes','cant.0',['Expresa un descuento como porcentaje.','Plantea la operación que resuelve el problema.','Representa el porcentaje con material o gráfico.','Escribe la respuesta con la unidad correcta.'],a1.al,i=>k=>yn(i,k));
   ses(['c1'],'cant',u1,'Sesión 2: Calculamos el precio final','cant.2',['Calcula el descuento mentalmente o por escrito.','Usa el porcentaje equivalente (por ejemplo, 25 % = 1/4).','Verifica su resultado con la calculadora.'],a1.al,i=>i<9?(k=>yn(i+2,k)):null);
   ses(['c1'],'cant',u1,'Sesión 3: ¿Qué oferta conviene más?','cant.3',['Compara dos ofertas con argumentos.','Justifica su elección con cálculos.'],a1.al,i=>i<6?(k=>yn(i+1,k+1)):null);
+  {const J=a1.al[2].id,A5=a1.al[5].id;
+  ses(['c1'],'cant',u1,'Examen de la unidad: porcentajes y descuentos','cant.1',['Resuelve problemas de descuentos sucesivos.','Calcula el porcentaje de una cantidad.','Explica el procedimiento que usó.','Comprueba su respuesta.'],a1.al,i=>i===2?(k=>k===1?'s':'n'):(k=>yn(i+3,k)),'exa',{},{[J]:'Dejó en blanco las preguntas 3 y 4.'});
+  ses(['c1'],'cant',u1,'Proyecto: presupuesto de la fiesta del aula','cant.3',['Presenta el presupuesto en una tabla ordenada.','Aplica descuentos y porcentajes correctamente.','Justifica qué oferta conviene.'],a1.al,i=>i===2||i===5?null:(k=>yn(i,k+2)),'pro',{[J]:'np',[A5]:'ju'},{[J]:'No entregó en la fecha ni en la prórroga.',[A5]:'Estuvo con descanso médico.'});}
   ev(['c1'],'cant',u1,'Práctica calificada: porcentajes','esc',['cant.0','cant.1','cant.2'],a1.al,i=>i<7?(k=>P[(i*5+k*3)%P.length]):null);
   const cur3=perDef(a3),u3=unis(a3).filter(u=>u.p===cur3&&!u.diag)[0];
   ses(['c5','c6'],'empr',u3,'Sesión 3: Tejemos vinchas para el cabello fortaleciendo nuestra creatividad y perseverancia','empr.1',['Manipula correctamente las agujas y la lana.','Aplica las puntadas básicas del tejido.','Demuestra perseverancia y responsabilidad.','Presenta un tejido ordenado y con buen acabado.'],[...a3.al,...a4.al.slice(0,4)],i=>k=>yn(i,k));
@@ -57,13 +60,18 @@ function SEED(){
     const T=['tarea','distrae','atencion','material','celular','bien','ayuda','banio','tarde'];
     if(n%2===0)ob('c1',a1,(n*5)%a1.al.length,T[n%T.length],n,'08:'+String(10+n%40).padStart(2,'0'));
     ob('c7',a2,(n*3)%a2.al.length,T[(n+2)%T.length],n,'15:'+String(10+n%40).padStart(2,'0'));}}
+  {const ad=(h,m)=>{const[x,y]=h.split(':').map(Number),t=x*60+y+m;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+   Object.entries(S.asis).forEach(([k,r])=>{const id=k.split('|')[0],c=S.clases.find(x=>x.id===id)||S.clases.find(x=>x.aula===id);Object.entries(r).forEach(([sid,v],i)=>{if(v==='T'){(S.asisD[k]=S.asisD[k]||{})[sid]={h:ad(c.ini,4+(i*7+k.length)%22),ini:c.ini}}})});
+   const J=a1.al[2].id;S.asisD['c1|'+d(6)]={...S.asisD['c1|'+d(6)],[J]:{h:'08:17',ini:'08:00'}};
+   S.asisD['c2|'+d(8)]={[J]:{h:'11:00',ini:'10:00',mot:'Llegó a las 11:00, faltando 30 min para terminar la clase: se consideró falta'}};
+   const fj=Object.keys(S.asis).filter(k=>k.startsWith('c1|')&&S.asis[k][J]==='F').sort()[0];if(fj)(S.asisD[fj]=S.asisD[fj]||{})[J]={j:'sal',mot:'Cita médica, presentó constancia'};}
   return S;
 }
 
 let D;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!D||!D.aulas||!(D.ver>=12))D=SEED(); /* esta versión cambia el modelo de evaluación: se parte de los datos de ejemplo */
-['xar','xco','xac','xcap','ev','cd','perSel','comp'].forEach(k=>{D[k]=D[k]||{}});D.evd=D.evd||[];D.pd=D.pd||[];D.cfg=D.cfg||{calc:'prom'};D.cfg.cot=D.cfg.cot||[1,0.75,0.5];
+['xar','xco','xac','xcap','ev','cd','perSel','comp','asisD'].forEach(k=>{D[k]=D[k]||{}});D.evd=D.evd||[];D.pd=D.pd||[];D.cfg=D.cfg||{calc:'prom'};D.cfg.cot=D.cfg.cot||[1,0.75,0.5];D.cfg.tmax=D.cfg.tmax||0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 
 let mode='asis',view='inicio',sug=false,t0=0,undo=null,tT=null,regCl=null,evdId=null,pdId=null,regV='niv';
@@ -73,6 +81,10 @@ const clase=()=>D.clases.find(c=>c.id===D.clase)||D.clases[0];
 const alumnos=()=>{const a=aula(clase().aula);return a?a.al:[]};
 const perI=a=>D.perSel[a.id]??perDef(a);
 /* en primaria la asistencia es del aula (un solo docente); en secundaria, de cada clase */
+const minsD=(a,b)=>{if(!a||!b)return null;const[x,y]=a.split(':').map(Number),[u,v]=b.split(':').map(Number);return Math.max(0,u*60+v-(x*60+y))};
+const JUS={jus:'Justificada',per:'Con permiso',sal:'Por salud'};
+const asD=k=>D.asisD[k]||(D.asisD[k]={});
+const motFalta=(h,mn,c)=>`Llegó a las ${h}, ${mn} min después del inicio${c&&c.fin?' ('+minsD(h,c.fin)+' min antes del final)':''}: se consideró falta`;
 const asisId=c=>aula(c.aula).niv==='prim'?c.aula:c.id;
 const asisKey=()=>asisId(clase())+'|'+today();
 const esPrim=c=>aula(c.aula).niv==='prim';
@@ -91,8 +103,15 @@ const ctxLine=c=>{const a=aula(c.aula);return CUR.niv[a.niv].n+' · '+a.col};
 /* ---- Cálculo: evidencias → capacidades → logro de la competencia → logro del área ---- */
 const evdsOf=(c,p,co)=>D.evd.filter(e=>e.clases.includes(c.id)&&e.comp===co&&e.p===p&&!e.diag);
 /* nota de una sesión (lista de cotejo con sus propios criterios) para la capacidad que evalúa */
-function sesNota(e,sid){const m=e.m[sid]||{},mk=e.crit.filter(k=>m[k.id]);if(!mk.length)return null;const y=mk.filter(k=>m[k.id]==='s').length,r=y/mk.length,t=D.cfg.cot;return{l:r>=t[0]?'AD':r>=t[1]?'A':r>=t[2]?'B':'C',y,n:mk.length}}
-function capLevel(c,p,co,kid,sid){let s=0,n=0;evdsOf(c,p,co).forEach(e=>{if(e.crit){if(e.caps[0]!==kid)return;const g=sesNota(e,sid);if(g){s+=VAL[g.l];n++}return}const v=(e.m[sid]||{})[kid];if(v){s+=VAL[v];n++}});return n?{l:toL(s/n),v:s/n,n}:null}
+const EVT=[['ses','Sesión de clase'],['exa','Examen'],['pra','Práctica calificada'],['pro','Proyecto'],['exp','Exposición'],['tar','Tarea'],['tgr','Trabajo grupal'],['otr','Otra evidencia']];
+const evTipo=e=>e.ev||(/examen|prueba|evaluaci[oó]n/i.test(e.tit)?'exa':/pr[aá]ctica/i.test(e.tit)?'pra':/proyecto|producto/i.test(e.tit)?'pro':/exposici/i.test(e.tit)?'exp':/tarea/i.test(e.tit)?'tar':/grupal|equipo/i.test(e.tit)?'tgr':/sesi[oó]n/i.test(e.tit)?'ses':'otr');
+const evTN=e=>(EVT.find(x=>x[0]===evTipo(e))||EVT[7])[1];
+const npTxt=e=>({exa:'No rindió el examen',pra:'No rindió la práctica',pro:'No presentó el proyecto',exp:'No realizó la exposición',tar:'No presentó la tarea',tgr:'No presentó el trabajo grupal',ses:'No presentó el trabajo de la sesión',otr:'No presentó la evidencia'})[evTipo(e)];
+const npOf=(e,sid)=>(e.np&&e.np[sid])||'';
+const evHecho=(e,sid)=>!!npOf(e,sid)||evCols(e).every(k=>(e.m[sid]||{})[k.id]);
+const npEtq=(e,sid)=>{const st=npOf(e,sid);return st==='np'?npTxt(e)+' (C)':st==='ju'?'Ausente justificado (no cuenta)':''};
+function sesNota(e,sid){const st=npOf(e,sid);if(st==='np')return{l:'C',y:0,n:e.crit.length,np:1};if(st==='ju')return null;const m=e.m[sid]||{},mk=e.crit.filter(k=>m[k.id]);if(!mk.length)return null;const y=mk.filter(k=>m[k.id]==='s').length,r=y/mk.length,t=D.cfg.cot;return{l:r>=t[0]?'AD':r>=t[1]?'A':r>=t[2]?'B':'C',y,n:mk.length}}
+function capLevel(c,p,co,kid,sid){let s=0,n=0;evdsOf(c,p,co).forEach(e=>{if(e.crit){if(e.caps[0]!==kid)return;const g=sesNota(e,sid);if(g){s+=VAL[g.l];n++}return}const st=npOf(e,sid);if(st==='ju')return;const v=st==='np'?'C':(e.m[sid]||{})[kid];if(v){s+=VAL[v];n++}});return n?{l:toL(s/n),v:s/n,n}:null}
 const evCols=e=>e.crit||e.caps.map(id=>({id}));
 function agg(vals){if(!vals.length)return null;
   if(D.cfg.calc==='moda'){const f={};vals.forEach(v=>{const l=toL(v);f[l]=(f[l]||0)+1});const mx=Math.max(...Object.values(f)),top=LV.filter(l=>f[l]===mx);return top.length===1?top[0]:toL(vals.reduce((a,b)=>a+b,0)/vals.length)}
@@ -131,8 +150,8 @@ function render(){
     const A=asis(),n={};incHoy().forEach(x=>n[x.al]=(n[x.al]||0)+1);
     const al=alumnos();
     const f=Object.values(A).filter(v=>v==='F').length,t=Object.values(A).filter(v=>v==='T').length;
-    m.innerHTML=`${mode==='inc'?areaSw(clase()):''}<div class="hint">${mode==='inc'?'Toque al alumno y luego la observación. Se guarda sola en '+esc(areaN(clase()))+'.':`Todos presentes. Toque para marcar falta, otra vez tardanza. Presentes ${al.length-f} · Faltas ${f} · Tardanzas ${t}`}</div>
-    <div class="grid">${al.map(s=>{const st=A[s.id]||'';return`<button class="st ${st}" data-s="${s.id}">${st?`<span class="as">${st==='F'?'Falta':'Tarde'}</span>`:''}${n[s.id]?`<span class="n">${n[s.id]}</span>`:''}<b>${esc(s.ap.split(' ')[0])}</b><span>${esc(s.nom.split(' ')[0])}</span></button>`}).join('')}</div>
+    m.innerHTML=`${mode==='inc'?areaSw(clase()):''}<div class="hint">${mode==='inc'?'Toque al alumno y luego la observación. Se guarda sola en '+esc(areaN(clase()))+'.':`Todos presentes. Toque una vez: falta. Otra vez: tardanza, y se guarda la hora de llegada. Otra vez: detalle (hora, motivo, justificación). Presentes ${al.length-f} · Faltas ${f} · Tardanzas ${t}`}</div>
+    <div class="grid">${al.map(s=>{const st=A[s.id]||'',dd=(D.asisD[asisKey()]||{})[s.id]||{},mn=minsD(dd.ini,dd.h);return`<button class="st ${st}" data-s="${s.id}">${st?`<span class="as">${st==='F'?'Falta'+(dd.j?' J':dd.h?' '+dd.h:''):'Tarde'+(mn!=null?' '+mn+' min':'')}</span>`:''}${n[s.id]?`<span class="n">${n[s.id]}</span>`:''}<b>${esc(s.ap.split(' ')[0])}</b><span>${esc(s.nom.split(' ')[0])}</span></button>`}).join('')}</div>
     ${al.length?'':'<div class="empty">Esta aula no tiene alumnos. Agréguelos en Ajustes.</div>'}
     <p class="sample">Nombres y horario de ejemplo.</p>`;
   }else if(view==='resumen')renderRes(m);
@@ -172,7 +191,7 @@ function renderEval(m){
   <ol class="crl">${cp.map(k=>`<li><b>C${capIdx(co,k.id)}.</b> ${esc(k.t)}${k.propia?' <span class="tag">propia</span>':''}</li>`).join('')}</ol>
   <div class="row"><button class="btn sec" id="edCaps">Capacidades</button><button class="btn" id="newEvd">Registrar sesión</button></div></div>
   <h4>Sesiones y evidencias de ${esc(perL(a)[p])}</h4>
-  ${U.map(u=>{const L=E.filter(e=>e.un===u.n);return`<div class="uh">${uName(u)}</div>${u.diag?pdList(c):''}${L.map(e=>{const n=al.filter(s=>evCols(e).every(k=>(e.m[s.id]||{})[k.id])).length;return`<button class="opt" data-evd="${e.id}"><b>${esc(e.tit)}</b><small>${e.crit?'Lista de cotejo · '+e.crit.length+' criterios':'Escala AD, A, B, C'} · ${e.caps.map(k=>'C'+capIdx(co,k)).join(', ')} · ${n} de ${al.length} completos${e.clases.length>1?' · '+e.clases.length+' secciones':''}${u.diag?' · no suma al logro':''}</small></button>`}).join('')||'<div class="mini" style="margin:0 4px 8px">Sin sesiones.</div>'}`}).join('')}
+  ${U.map(u=>{const L=E.filter(e=>e.un===u.n);return`<div class="uh">${uName(u)}</div>${u.diag?pdList(c):''}${L.map(e=>{const n=al.filter(s=>evHecho(e,s.id)).length;return`<button class="opt" data-evd="${e.id}"><b>${esc(e.tit)}</b><small>${evTN(e)} · ${e.crit?'Lista de cotejo · '+e.crit.length+' criterios':'Escala AD, A, B, C'} · ${e.caps.map(k=>'C'+capIdx(co,k)).join(', ')} · ${n} de ${al.length} completos${e.clases.length>1?' · '+e.clases.length+' secciones':''}${u.diag?' · no suma al logro':''}</small></button>`}).join('')||'<div class="mini" style="margin:0 4px 8px">Sin sesiones.</div>'}`}).join('')}
   <h4>Logro de la competencia</h4>
   <div class="mini" style="margin-bottom:8px">${hechos} de ${al.length} con logro en ${esc(perL(a)[p])}${pend?` · <span style="color:var(--C);font-weight:700">${pend} sin conclusión descriptiva</span>`:''}. Se calcula de las capacidades (${D.cfg.calc==='moda'?'nivel más frecuente':'promedio redondeado: AD 4, A 3, B 2, C 1'}); usted puede ajustarlo.</div>
   <div class="grid ev">${al.map(s=>{const g=logro(c,p,co,s.id);return`<button class="st" data-s="${s.id}">${g?`<span class="lv ${g.l}">${g.l}</span>`:'<span class="lv no">–</span>'}${faltaCD(c,p,co,s.id)?'<span class="cdx" title="Falta conclusión descriptiva"></span>':''}${g&&g.man?'<span class="sg">ajustado</span>':''}<b>${esc(s.ap.split(' ')[0])}</b><span>${esc(s.nom.split(' ')[0])}</span></button>`}).join('')}</div>`;
@@ -204,18 +223,19 @@ function renderEvd(m){
   const e=D.evd.find(x=>x.id===evdId),c=clase();if(!e||!e.clases.includes(c.id)){evdId=null;renderEval(m);return}
   const a=aula(c.aula),al=alumnos(),U=unis(a).find(u=>u.n===e.un)||{n:e.un},ses=!!e.crit;
   const cp=e.caps.map(id=>capsAll(e.comp).find(k=>k.id===id)).filter(Boolean),cols=ses?e.crit:cp;
-  const comp=al.filter(s=>cols.every(k=>(e.m[s.id]||{})[k.id])).length,cot=e.tipo==='cot';
+  const comp=al.filter(s=>evHecho(e,s.id)).length,cot=e.tipo==='cot';
   m.innerHTML=`<button class="back" id="evBack">← Evaluar ${esc(cS(e.comp))}</button>
-  <h2 style="font-size:19px">${esc(e.tit)}</h2><div class="hint">${esc(areaS(c))} · ${esc(aulaNom(a))} · ${uName(U)} · ${ses?'lista de cotejo':'escala AD, A, B, C'} · ${comp} de ${al.length} completos</div>
+  <h2 style="font-size:19px">${esc(e.tit)}</h2><div class="hint"><b>${evTN(e)}</b> · ${esc(areaS(c))} · ${esc(aulaNom(a))} · ${uName(U)} · ${ses?'lista de cotejo':'escala AD, A, B, C'} · ${comp} de ${al.length} completos</div>
   ${ses?`<div class="comp"><div class="mini">Capacidad que evalúa</div><b>C${capIdx(e.comp,e.caps[0])}. ${esc((cp[0]||{}).t||'')}</b><div class="mini" style="margin-top:8px">Criterios de la sesión</div><ol class="crl">${e.crit.map((k,i)=>`<li><b>${i+1}.</b> ${esc(k.t)}</li>`).join('')}</ol><div class="mini">Nota de la sesión: ${Math.round(D.cfg.cot[0]*100)} % de Sí o más = AD; ${Math.round(D.cfg.cot[1]*100)} % = A; ${Math.round(D.cfg.cot[2]*100)} % = B; menos = C. Esta nota llena la capacidad.</div><div class="row"><button class="btn sec" id="edSes">Editar sesión y criterios</button></div></div>`:`<ol class="crl">${cp.map(k=>`<li><b>C${capIdx(e.comp,k.id)}.</b> ${esc(k.t)}</li>`).join('')}</ol><div class="row"><button class="btn sec" id="edSes">Editar título</button></div>`}
-  <div class="hint">${cot?'Toque cada casilla: Sí, No o vacía. «Sí ↓» completa con Sí las vacías de ese criterio.':'Toque cada casilla para pasar por A, B, C, AD y vacía. «A ↓» completa con A las vacías.'} Toque un nombre para anotar una observación.</div>
+  <div class="hint">${cot?'Toque cada casilla: Sí, No o vacía. «Sí ↓» completa con Sí las vacías de ese criterio.':'Toque cada casilla para pasar por A, B, C, AD y vacía. «A ↓» completa con A las vacías.'} Toque un nombre para marcar «No presentó», «Ausente justificado» o escribir una nota que verá el apoderado en la ficha.</div>
   <div class="scroll"><table class="lc"><thead><tr><th>Alumno</th>${cols.map((k,i)=>`<th><button class="fill" data-fill="${k.id}">${ses?i+1:'C'+capIdx(e.comp,k.id)}<br>${cot?'Sí':'A'} ↓</button></th>`).join('')}${ses?'<th>Nota</th>':''}</tr></thead>
-  <tbody>${al.map(s=>{const g=ses&&sesNota(e,s.id);return`<tr><td><button class="nm" data-aob="${s.id}">${esc(s.ap.split(' ')[0])} ${esc(s.nom.split(' ')[0])}</button>${e.ob[s.id]?`<div class="mini">${esc(e.ob[s.id])}</div>`:''}</td>${cols.map(k=>{const v=(e.m[s.id]||{})[k.id]||'';return`<td><button class="ck ${v}" data-mk="${s.id}|${k.id}">${v==='s'?'Sí':v==='n'?'No':v}</button></td>`}).join('')}${ses?`<td>${g?lvB(g.l):'<span class="mini">–</span>'}</td>`:''}</tr>`}).join('')}</tbody></table></div>
+  <tbody>${al.map(s=>{const g=ses&&sesNota(e,s.id),st=npOf(e,s.id);return`<tr><td><button class="nm" data-aob="${s.id}">${esc(s.ap.split(' ')[0])} ${esc(s.nom.split(' ')[0])}</button>${e.ob[s.id]?`<div class="mini">${esc(e.ob[s.id])}</div>`:''}</td>${st?`<td colspan="${cols.length}"><button class="npb ${st}" data-aob="${s.id}">${esc(npEtq(e,s.id))}</button></td>`:cols.map(k=>{const v=(e.m[s.id]||{})[k.id]||'';return`<td><button class="ck ${v}" data-mk="${s.id}|${k.id}">${v==='s'?'Sí':v==='n'?'No':v}</button></td>`}).join('')}${ses?`<td>${g?lvB(g.l):'<span class="mini">–</span>'}</td>`:''}</tr>`}).join('')}</tbody></table></div>
   <div class="row"><button class="btn" id="evBack2">Listo</button><button class="btn sec" id="evDel">Eliminar sesión</button></div>`;
 }
 function hojaSes(){
   const e=D.evd.find(x=>x.id===evdId);if(!e)return;
   sheet(`<h3>Editar sesión</h3><div class="sub">Use el título y los criterios de su propio método. Los cambios valen para todas las secciones de esta sesión.</div>
+  <label for="sEv">Tipo de evidencia</label><select class="f" id="sEv">${EVT.map(x=>`<option value="${x[0]}" ${x[0]===evTipo(e)?'selected':''}>${x[1]}</option>`).join('')}</select>
   <label for="sTit">Título de la sesión o evidencia</label><input class="f" id="sTit" value="${esc(e.tit)}">
   ${e.crit?`<label for="sCr">Criterios (uno por línea)</label><textarea id="sCr" style="min-height:140px">${esc(e.crit.map(k=>k.t).join('\n'))}</textarea><div class="mini">Si borra un criterio, se borran sus marcas.</div>`:''}
   <div class="row"><button class="btn" id="sOk">Guardar</button><button class="btn sec" data-close>Cancelar</button></div>`);
@@ -244,6 +264,7 @@ function hojaNewEvd(){
   const hecho=k=>D.evd.some(e=>e.clases.includes(c.id)&&e.p===p&&e.caps.includes(k.id)),cap0=cp.find(k=>!hecho(k))||cp[0];
   const hs=D.clases.filter(x=>{const y=aula(x.aula);return x.area===c.area&&y.col===a.col&&y.niv===a.niv&&y.gr===a.gr&&y.per===a.per}).sort((x,y)=>aula(x.aula).sec.localeCompare(aula(y.aula).sec));
   sheet(`<h3>Registrar sesión</h3><div class="sub">${esc(cS(co))} · ${esc(perL(a)[p])} · ${esc(areaS(c))}</div>
+  <label for="eEv">Tipo de evidencia</label><select class="f" id="eEv">${EVT.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>
   <label for="eTit">Título (a su manera)</label><input class="f" id="eTit" placeholder="Ej.: Sesión 3: Tejemos vinchas para el cabello">
   <div class="sel" style="margin:12px 0 0"><select id="eUn" aria-label="Unidad">${U.map(u=>`<option value="${u.n}" ${u===uDef?'selected':''}>${uName(u)}</option>`).join('')}</select><select id="eTipo" aria-label="Instrumento"><option value="cot">Lista de cotejo con criterios (Sí/No)</option><option value="esc">Nota directa AD, A, B, C</option></select></div>
   <div id="bCot"><label>Capacidad que evalúa</label><div class="ac col" id="eCap1">${cp.map(k=>`<label><input type="radio" name="cap1" value="${k.id}" ${k===cap0?'checked':''}> C${capIdx(co,k.id)}. ${esc(k.t)}${hecho(k)?' <span class="tag">ya tiene sesión</span>':''}</label>`).join('')}</div>
@@ -301,7 +322,7 @@ function renderRAE(m,c){
 }
 /* ---- Diagnóstico: Unidad 0. Es línea base, no suma al logro ni va al SIAGIE ---- */
 const diagEvds=(c,co)=>D.evd.filter(e=>e.clases.includes(c.id)&&e.comp===co&&e.diag);
-function diagCap(c,co,kid,sid){let s=0,n=0;diagEvds(c,co).forEach(e=>{if(e.crit){if(e.caps[0]!==kid)return;const g=sesNota(e,sid);if(g){s+=VAL[g.l];n++}return}const v=(e.m[sid]||{})[kid];if(v){s+=VAL[v];n++}});pdOf(c).forEach(x=>{const l=pdCap(x,kid,sid);if(l){s+=VAL[l];n++}});return n?toL(s/n):null}
+function diagCap(c,co,kid,sid){let s=0,n=0;diagEvds(c,co).forEach(e=>{if(e.crit){if(e.caps[0]!==kid)return;const g=sesNota(e,sid);if(g){s+=VAL[g.l];n++}return}const st=npOf(e,sid);if(st==='ju')return;const v=st==='np'?'C':(e.m[sid]||{})[kid];if(v){s+=VAL[v];n++}});pdOf(c).forEach(x=>{const l=pdCap(x,kid,sid);if(l){s+=VAL[l];n++}});return n?toL(s/n):null}
 const diagComp=(c,co,sid)=>agg(capsOf(c,co).map(k=>diagCap(c,co,k.id,sid)).filter(Boolean).map(l=>VAL[l]));
 const esRef=c=>['mat','com'].includes(c.area);
 function diagData(c){const a=aula(c.aula),cols=evalComps(c);
@@ -400,6 +421,7 @@ function renderAj(m){
 
   <h2 style="margin-top:24px">Cálculo del logro</h2><div class="hint">Las capacidades salen de sus evidencias; el logro de la competencia, de sus capacidades; el del área, de sus competencias. Usted siempre puede ajustar el resultado.</div>
   <div class="sel"><select id="cfgCalc" aria-label="Método de cálculo"><option value="prom" ${D.cfg.calc!=='moda'?'selected':''}>Promedio redondeado, como la plantilla R.A.E.: AD 4, A 3, B 2, C 1</option><option value="moda" ${D.cfg.calc==='moda'?'selected':''}>Nivel más frecuente (moda)</option></select></div>
+  <label for="cfgTmax">Tardanza que se considera falta</label><select class="f" id="cfgTmax">${[[0,'No aplicar: siempre queda como tardanza'],[15,'Más de 15 min = falta'],[20,'Más de 20 min = falta'],[30,'Más de 30 min = falta'],[45,'Más de 45 min = falta'],[60,'Más de 60 min = falta']].map(([v,t])=>`<option value="${v}" ${+D.cfg.tmax===v?'selected':''}>${t}</option>`).join('')}</select><div class="mini">Al marcar tardanza se toma la hora de llegada; si pasa este límite, queda como falta con el motivo escrito.</div>
   <label for="cfgCot">Nota de una sesión con lista de cotejo</label><select class="f" id="cfgCot"><option value="1,0.75,0.5" ${D.cfg.cot.join()==='1,0.75,0.5'?'selected':''}>Todos Sí = AD; 75 % = A; 50 % = B; menos = C</option><option value="1,0.6,0.4" ${D.cfg.cot.join()==='1,0.6,0.4'?'selected':''}>Todos Sí = AD; 60 % = A; 40 % = B; menos = C</option><option value="1.01,0.75,0.5" ${D.cfg.cot.join()==='1.01,0.75,0.5'?'selected':''}>Sin AD automático; 75 % = A; 50 % = B; menos = C</option></select>
 
   <h2 style="margin-top:24px">Catálogo de observaciones</h2><div class="hint">Sus observaciones de conducta y participación, válidas en todas sus áreas. Las palabras clave sirven para la voz y el texto.</div>

@@ -244,6 +244,8 @@ table.pdm td{font-size:12px;vertical-align:top}.lnk{border:0;background:none;col
 
 #obQ{width:100%;margin:6px 0 8px}.obn{background:var(--tile);border:1px dashed var(--band);border-radius:12px;padding:10px;margin-bottom:10px}.obn span{font-weight:700;font-size:14px}.obn small{color:var(--mut)}.obn .btn.pos{color:var(--ok)}
 .ib.nw{border-style:dashed;color:var(--band);background:transparent}
+.npb{width:100%;min-height:38px;border-radius:10px;border:1px solid var(--line);background:#fdf2f6;color:#9d174d;font:600 13px/1.2 inherit;padding:6px 8px;text-align:left}
+.npb.ju{background:#f3f4f6;color:#374151}
 </style>
 </head>
 <body>
@@ -433,9 +435,9 @@ function SEED(){
       {id:'c5',aula:'a3',area:'ept',dias:[2,4],ini:'11:30',fin:'13:00'},
       {id:'c6',aula:'a4',area:'ept',dias:[2,4],ini:'13:00',fin:'14:30'}
     ],
-    cat:CAT0.map(x=>({...x})),uso:{},inc:[],asis:{},ev:{},cd:{},perSel:{},comp:{},evd:[],pd:[],xar:{},xco:{},xac:{},xcap:{},cfg:{calc:'prom'},clase:null,seedCD:1};
+    cat:CAT0.map(x=>({...x})),uso:{},inc:[],asis:{},asisD:{},ev:{},cd:{},perSel:{},comp:{},evd:[],pd:[],xar:{},xco:{},xac:{},xcap:{},cfg:{calc:'prom'},clase:null,seedCD:1};
   const AU={a1,a2,a3,a4},P=['A','A','B','A','AD','B','A','C','A','B','A','AD','B','A'];
-  let sDay=12;const ses=(cl,co,u,tit,cap,crit,al,f)=>{const cr=crit.map(t=>({id:uid(),t})),m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};cr.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k.id]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo:'cot',caps:[cap],crit:cr,m,ob:{},ts:Date.now()-(sDay-=3)*864e5})};
+  let sDay=15;const ses=(cl,co,u,tit,cap,crit,al,f,ev,np,ob)=>{const cr=crit.map(t=>({id:uid(),t})),m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};cr.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k.id]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,ev:ev||'ses',tipo:'cot',caps:[cap],crit:cr,m,np:np||{},ob:ob||{},ts:Date.now()-(sDay-=3)*864e5})};
   const ev=(cl,co,u,tit,tipo,caps,al,f,ts)=>{const m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};caps.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo,caps,m,ob:{},ts:ts||Date.now()})};
   S.clases.forEach((c,ci)=>{const a=AU[c.aula],cur=perDef(a),U=unis(a);
     (c.cs||CUR.ar[c.area].c).forEach((co,j)=>{const caps=(CAP[co]||[]).map((t,i)=>co+'.'+i);
@@ -454,6 +456,9 @@ function SEED(){
   ses(['c1'],'cant',u1,'Sesión 1: Ofertas del mercado, descuentos y porcentajes','cant.0',['Expresa un descuento como porcentaje.','Plantea la operación que resuelve el problema.','Representa el porcentaje con material o gráfico.','Escribe la respuesta con la unidad correcta.'],a1.al,i=>k=>yn(i,k));
   ses(['c1'],'cant',u1,'Sesión 2: Calculamos el precio final','cant.2',['Calcula el descuento mentalmente o por escrito.','Usa el porcentaje equivalente (por ejemplo, 25 % = 1/4).','Verifica su resultado con la calculadora.'],a1.al,i=>i<9?(k=>yn(i+2,k)):null);
   ses(['c1'],'cant',u1,'Sesión 3: ¿Qué oferta conviene más?','cant.3',['Compara dos ofertas con argumentos.','Justifica su elección con cálculos.'],a1.al,i=>i<6?(k=>yn(i+1,k+1)):null);
+  {const J=a1.al[2].id,A5=a1.al[5].id;
+  ses(['c1'],'cant',u1,'Examen de la unidad: porcentajes y descuentos','cant.1',['Resuelve problemas de descuentos sucesivos.','Calcula el porcentaje de una cantidad.','Explica el procedimiento que usó.','Comprueba su respuesta.'],a1.al,i=>i===2?(k=>k===1?'s':'n'):(k=>yn(i+3,k)),'exa',{},{[J]:'Dejó en blanco las preguntas 3 y 4.'});
+  ses(['c1'],'cant',u1,'Proyecto: presupuesto de la fiesta del aula','cant.3',['Presenta el presupuesto en una tabla ordenada.','Aplica descuentos y porcentajes correctamente.','Justifica qué oferta conviene.'],a1.al,i=>i===2||i===5?null:(k=>yn(i,k+2)),'pro',{[J]:'np',[A5]:'ju'},{[J]:'No entregó en la fecha ni en la prórroga.',[A5]:'Estuvo con descanso médico.'});}
   ev(['c1'],'cant',u1,'Práctica calificada: porcentajes','esc',['cant.0','cant.1','cant.2'],a1.al,i=>i<7?(k=>P[(i*5+k*3)%P.length]):null);
   const cur3=perDef(a3),u3=unis(a3).filter(u=>u.p===cur3&&!u.diag)[0];
   ses(['c5','c6'],'empr',u3,'Sesión 3: Tejemos vinchas para el cabello fortaleciendo nuestra creatividad y perseverancia','empr.1',['Manipula correctamente las agujas y la lana.','Aplica las puntadas básicas del tejido.','Demuestra perseverancia y responsabilidad.','Presenta un tejido ordenado y con buen acabado.'],[...a3.al,...a4.al.slice(0,4)],i=>k=>yn(i,k));
@@ -469,13 +474,18 @@ function SEED(){
     const T=['tarea','distrae','atencion','material','celular','bien','ayuda','banio','tarde'];
     if(n%2===0)ob('c1',a1,(n*5)%a1.al.length,T[n%T.length],n,'08:'+String(10+n%40).padStart(2,'0'));
     ob('c7',a2,(n*3)%a2.al.length,T[(n+2)%T.length],n,'15:'+String(10+n%40).padStart(2,'0'));}}
+  {const ad=(h,m)=>{const[x,y]=h.split(':').map(Number),t=x*60+y+m;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+   Object.entries(S.asis).forEach(([k,r])=>{const id=k.split('|')[0],c=S.clases.find(x=>x.id===id)||S.clases.find(x=>x.aula===id);Object.entries(r).forEach(([sid,v],i)=>{if(v==='T'){(S.asisD[k]=S.asisD[k]||{})[sid]={h:ad(c.ini,4+(i*7+k.length)%22),ini:c.ini}}})});
+   const J=a1.al[2].id;S.asisD['c1|'+d(6)]={...S.asisD['c1|'+d(6)],[J]:{h:'08:17',ini:'08:00'}};
+   S.asisD['c2|'+d(8)]={[J]:{h:'11:00',ini:'10:00',mot:'Llegó a las 11:00, faltando 30 min para terminar la clase: se consideró falta'}};
+   const fj=Object.keys(S.asis).filter(k=>k.startsWith('c1|')&&S.asis[k][J]==='F').sort()[0];if(fj)(S.asisD[fj]=S.asisD[fj]||{})[J]={j:'sal',mot:'Cita médica, presentó constancia'};}
   return S;
 }
 
 let D;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!D||!D.aulas||!(D.ver>=12))D=SEED(); /* esta versión cambia el modelo de evaluación: se parte de los datos de ejemplo */
-['xar','xco','xac','xcap','ev','cd','perSel','comp'].forEach(k=>{D[k]=D[k]||{}});D.evd=D.evd||[];D.pd=D.pd||[];D.cfg=D.cfg||{calc:'prom'};D.cfg.cot=D.cfg.cot||[1,0.75,0.5];
+['xar','xco','xac','xcap','ev','cd','perSel','comp','asisD'].forEach(k=>{D[k]=D[k]||{}});D.evd=D.evd||[];D.pd=D.pd||[];D.cfg=D.cfg||{calc:'prom'};D.cfg.cot=D.cfg.cot||[1,0.75,0.5];D.cfg.tmax=D.cfg.tmax||0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 
 let mode='asis',view='inicio',sug=false,t0=0,undo=null,tT=null,regCl=null,evdId=null,pdId=null,regV='niv';
@@ -485,6 +495,10 @@ const clase=()=>D.clases.find(c=>c.id===D.clase)||D.clases[0];
 const alumnos=()=>{const a=aula(clase().aula);return a?a.al:[]};
 const perI=a=>D.perSel[a.id]??perDef(a);
 /* en primaria la asistencia es del aula (un solo docente); en secundaria, de cada clase */
+const minsD=(a,b)=>{if(!a||!b)return null;const[x,y]=a.split(':').map(Number),[u,v]=b.split(':').map(Number);return Math.max(0,u*60+v-(x*60+y))};
+const JUS={jus:'Justificada',per:'Con permiso',sal:'Por salud'};
+const asD=k=>D.asisD[k]||(D.asisD[k]={});
+const motFalta=(h,mn,c)=>`Llegó a las ${h}, ${mn} min después del inicio${c&&c.fin?' ('+minsD(h,c.fin)+' min antes del final)':''}: se consideró falta`;
 const asisId=c=>aula(c.aula).niv==='prim'?c.aula:c.id;
 const asisKey=()=>asisId(clase())+'|'+today();
 const esPrim=c=>aula(c.aula).niv==='prim';
@@ -503,8 +517,15 @@ const ctxLine=c=>{const a=aula(c.aula);return CUR.niv[a.niv].n+' · '+a.col};
 /* ---- Cálculo: evidencias → capacidades → logro de la competencia → logro del área ---- */
 const evdsOf=(c,p,co)=>D.evd.filter(e=>e.clases.includes(c.id)&&e.comp===co&&e.p===p&&!e.diag);
 /* nota de una sesión (lista de cotejo con sus propios criterios) para la capacidad que evalúa */
-function sesNota(e,sid){const m=e.m[sid]||{},mk=e.crit.filter(k=>m[k.id]);if(!mk.length)return null;const y=mk.filter(k=>m[k.id]==='s').length,r=y/mk.length,t=D.cfg.cot;return{l:r>=t[0]?'AD':r>=t[1]?'A':r>=t[2]?'B':'C',y,n:mk.length}}
-function capLevel(c,p,co,kid,sid){let s=0,n=0;evdsOf(c,p,co).forEach(e=>{if(e.crit){if(e.caps[0]!==kid)return;const g=sesNota(e,sid);if(g){s+=VAL[g.l];n++}return}const v=(e.m[sid]||{})[kid];if(v){s+=VAL[v];n++}});return n?{l:toL(s/n),v:s/n,n}:null}
+const EVT=[['ses','Sesión de clase'],['exa','Examen'],['pra','Práctica calificada'],['pro','Proyecto'],['exp','Exposición'],['tar','Tarea'],['tgr','Trabajo grupal'],['otr','Otra evidencia']];
+const evTipo=e=>e.ev||(/examen|prueba|evaluaci[oó]n/i.test(e.tit)?'exa':/pr[aá]ctica/i.test(e.tit)?'pra':/proyecto|producto/i.test(e.tit)?'pro':/exposici/i.test(e.tit)?'exp':/tarea/i.test(e.tit)?'tar':/grupal|equipo/i.test(e.tit)?'tgr':/sesi[oó]n/i.test(e.tit)?'ses':'otr');
+const evTN=e=>(EVT.find(x=>x[0]===evTipo(e))||EVT[7])[1];
+const npTxt=e=>({exa:'No rindió el examen',pra:'No rindió la práctica',pro:'No presentó el proyecto',exp:'No realizó la exposición',tar:'No presentó la tarea',tgr:'No presentó el trabajo grupal',ses:'No presentó el trabajo de la sesión',otr:'No presentó la evidencia'})[evTipo(e)];
+const npOf=(e,sid)=>(e.np&&e.np[sid])||'';
+const evHecho=(e,sid)=>!!npOf(e,sid)||evCols(e).every(k=>(e.m[sid]||{})[k.id]);
+const npEtq=(e,sid)=>{const st=npOf(e,sid);return st==='np'?npTxt(e)+' (C)':st==='ju'?'Ausente justificado (no cuenta)':''};
+function sesNota(e,sid){const st=npOf(e,sid);if(st==='np')return{l:'C',y:0,n:e.crit.length,np:1};if(st==='ju')return null;const m=e.m[sid]||{},mk=e.crit.filter(k=>m[k.id]);if(!mk.length)return null;const y=mk.filter(k=>m[k.id]==='s').length,r=y/mk.length,t=D.cfg.cot;return{l:r>=t[0]?'AD':r>=t[1]?'A':r>=t[2]?'B':'C',y,n:mk.length}}
+function capLevel(c,p,co,kid,sid){let s=0,n=0;evdsOf(c,p,co).forEach(e=>{if(e.crit){if(e.caps[0]!==kid)return;const g=sesNota(e,sid);if(g){s+=VAL[g.l];n++}return}const st=npOf(e,sid);if(st==='ju')return;const v=st==='np'?'C':(e.m[sid]||{})[kid];if(v){s+=VAL[v];n++}});return n?{l:toL(s/n),v:s/n,n}:null}
 const evCols=e=>e.crit||e.caps.map(id=>({id}));
 function agg(vals){if(!vals.length)return null;
   if(D.cfg.calc==='moda'){const f={};vals.forEach(v=>{const l=toL(v);f[l]=(f[l]||0)+1});const mx=Math.max(...Object.values(f)),top=LV.filter(l=>f[l]===mx);return top.length===1?top[0]:toL(vals.reduce((a,b)=>a+b,0)/vals.length)}
@@ -543,8 +564,8 @@ function render(){
     const A=asis(),n={};incHoy().forEach(x=>n[x.al]=(n[x.al]||0)+1);
     const al=alumnos();
     const f=Object.values(A).filter(v=>v==='F').length,t=Object.values(A).filter(v=>v==='T').length;
-    m.innerHTML=`${mode==='inc'?areaSw(clase()):''}<div class="hint">${mode==='inc'?'Toque al alumno y luego la observación. Se guarda sola en '+esc(areaN(clase()))+'.':`Todos presentes. Toque para marcar falta, otra vez tardanza. Presentes ${al.length-f} · Faltas ${f} · Tardanzas ${t}`}</div>
-    <div class="grid">${al.map(s=>{const st=A[s.id]||'';return`<button class="st ${st}" data-s="${s.id}">${st?`<span class="as">${st==='F'?'Falta':'Tarde'}</span>`:''}${n[s.id]?`<span class="n">${n[s.id]}</span>`:''}<b>${esc(s.ap.split(' ')[0])}</b><span>${esc(s.nom.split(' ')[0])}</span></button>`}).join('')}</div>
+    m.innerHTML=`${mode==='inc'?areaSw(clase()):''}<div class="hint">${mode==='inc'?'Toque al alumno y luego la observación. Se guarda sola en '+esc(areaN(clase()))+'.':`Todos presentes. Toque una vez: falta. Otra vez: tardanza, y se guarda la hora de llegada. Otra vez: detalle (hora, motivo, justificación). Presentes ${al.length-f} · Faltas ${f} · Tardanzas ${t}`}</div>
+    <div class="grid">${al.map(s=>{const st=A[s.id]||'',dd=(D.asisD[asisKey()]||{})[s.id]||{},mn=minsD(dd.ini,dd.h);return`<button class="st ${st}" data-s="${s.id}">${st?`<span class="as">${st==='F'?'Falta'+(dd.j?' J':dd.h?' '+dd.h:''):'Tarde'+(mn!=null?' '+mn+' min':'')}</span>`:''}${n[s.id]?`<span class="n">${n[s.id]}</span>`:''}<b>${esc(s.ap.split(' ')[0])}</b><span>${esc(s.nom.split(' ')[0])}</span></button>`}).join('')}</div>
     ${al.length?'':'<div class="empty">Esta aula no tiene alumnos. Agréguelos en Ajustes.</div>'}
     <p class="sample">Nombres y horario de ejemplo.</p>`;
   }else if(view==='resumen')renderRes(m);
@@ -584,7 +605,7 @@ function renderEval(m){
   <ol class="crl">${cp.map(k=>`<li><b>C${capIdx(co,k.id)}.</b> ${esc(k.t)}${k.propia?' <span class="tag">propia</span>':''}</li>`).join('')}</ol>
   <div class="row"><button class="btn sec" id="edCaps">Capacidades</button><button class="btn" id="newEvd">Registrar sesión</button></div></div>
   <h4>Sesiones y evidencias de ${esc(perL(a)[p])}</h4>
-  ${U.map(u=>{const L=E.filter(e=>e.un===u.n);return`<div class="uh">${uName(u)}</div>${u.diag?pdList(c):''}${L.map(e=>{const n=al.filter(s=>evCols(e).every(k=>(e.m[s.id]||{})[k.id])).length;return`<button class="opt" data-evd="${e.id}"><b>${esc(e.tit)}</b><small>${e.crit?'Lista de cotejo · '+e.crit.length+' criterios':'Escala AD, A, B, C'} · ${e.caps.map(k=>'C'+capIdx(co,k)).join(', ')} · ${n} de ${al.length} completos${e.clases.length>1?' · '+e.clases.length+' secciones':''}${u.diag?' · no suma al logro':''}</small></button>`}).join('')||'<div class="mini" style="margin:0 4px 8px">Sin sesiones.</div>'}`}).join('')}
+  ${U.map(u=>{const L=E.filter(e=>e.un===u.n);return`<div class="uh">${uName(u)}</div>${u.diag?pdList(c):''}${L.map(e=>{const n=al.filter(s=>evHecho(e,s.id)).length;return`<button class="opt" data-evd="${e.id}"><b>${esc(e.tit)}</b><small>${evTN(e)} · ${e.crit?'Lista de cotejo · '+e.crit.length+' criterios':'Escala AD, A, B, C'} · ${e.caps.map(k=>'C'+capIdx(co,k)).join(', ')} · ${n} de ${al.length} completos${e.clases.length>1?' · '+e.clases.length+' secciones':''}${u.diag?' · no suma al logro':''}</small></button>`}).join('')||'<div class="mini" style="margin:0 4px 8px">Sin sesiones.</div>'}`}).join('')}
   <h4>Logro de la competencia</h4>
   <div class="mini" style="margin-bottom:8px">${hechos} de ${al.length} con logro en ${esc(perL(a)[p])}${pend?` · <span style="color:var(--C);font-weight:700">${pend} sin conclusión descriptiva</span>`:''}. Se calcula de las capacidades (${D.cfg.calc==='moda'?'nivel más frecuente':'promedio redondeado: AD 4, A 3, B 2, C 1'}); usted puede ajustarlo.</div>
   <div class="grid ev">${al.map(s=>{const g=logro(c,p,co,s.id);return`<button class="st" data-s="${s.id}">${g?`<span class="lv ${g.l}">${g.l}</span>`:'<span class="lv no">–</span>'}${faltaCD(c,p,co,s.id)?'<span class="cdx" title="Falta conclusión descriptiva"></span>':''}${g&&g.man?'<span class="sg">ajustado</span>':''}<b>${esc(s.ap.split(' ')[0])}</b><span>${esc(s.nom.split(' ')[0])}</span></button>`}).join('')}</div>`;
@@ -616,18 +637,19 @@ function renderEvd(m){
   const e=D.evd.find(x=>x.id===evdId),c=clase();if(!e||!e.clases.includes(c.id)){evdId=null;renderEval(m);return}
   const a=aula(c.aula),al=alumnos(),U=unis(a).find(u=>u.n===e.un)||{n:e.un},ses=!!e.crit;
   const cp=e.caps.map(id=>capsAll(e.comp).find(k=>k.id===id)).filter(Boolean),cols=ses?e.crit:cp;
-  const comp=al.filter(s=>cols.every(k=>(e.m[s.id]||{})[k.id])).length,cot=e.tipo==='cot';
+  const comp=al.filter(s=>evHecho(e,s.id)).length,cot=e.tipo==='cot';
   m.innerHTML=`<button class="back" id="evBack">← Evaluar ${esc(cS(e.comp))}</button>
-  <h2 style="font-size:19px">${esc(e.tit)}</h2><div class="hint">${esc(areaS(c))} · ${esc(aulaNom(a))} · ${uName(U)} · ${ses?'lista de cotejo':'escala AD, A, B, C'} · ${comp} de ${al.length} completos</div>
+  <h2 style="font-size:19px">${esc(e.tit)}</h2><div class="hint"><b>${evTN(e)}</b> · ${esc(areaS(c))} · ${esc(aulaNom(a))} · ${uName(U)} · ${ses?'lista de cotejo':'escala AD, A, B, C'} · ${comp} de ${al.length} completos</div>
   ${ses?`<div class="comp"><div class="mini">Capacidad que evalúa</div><b>C${capIdx(e.comp,e.caps[0])}. ${esc((cp[0]||{}).t||'')}</b><div class="mini" style="margin-top:8px">Criterios de la sesión</div><ol class="crl">${e.crit.map((k,i)=>`<li><b>${i+1}.</b> ${esc(k.t)}</li>`).join('')}</ol><div class="mini">Nota de la sesión: ${Math.round(D.cfg.cot[0]*100)} % de Sí o más = AD; ${Math.round(D.cfg.cot[1]*100)} % = A; ${Math.round(D.cfg.cot[2]*100)} % = B; menos = C. Esta nota llena la capacidad.</div><div class="row"><button class="btn sec" id="edSes">Editar sesión y criterios</button></div></div>`:`<ol class="crl">${cp.map(k=>`<li><b>C${capIdx(e.comp,k.id)}.</b> ${esc(k.t)}</li>`).join('')}</ol><div class="row"><button class="btn sec" id="edSes">Editar título</button></div>`}
-  <div class="hint">${cot?'Toque cada casilla: Sí, No o vacía. «Sí ↓» completa con Sí las vacías de ese criterio.':'Toque cada casilla para pasar por A, B, C, AD y vacía. «A ↓» completa con A las vacías.'} Toque un nombre para anotar una observación.</div>
+  <div class="hint">${cot?'Toque cada casilla: Sí, No o vacía. «Sí ↓» completa con Sí las vacías de ese criterio.':'Toque cada casilla para pasar por A, B, C, AD y vacía. «A ↓» completa con A las vacías.'} Toque un nombre para marcar «No presentó», «Ausente justificado» o escribir una nota que verá el apoderado en la ficha.</div>
   <div class="scroll"><table class="lc"><thead><tr><th>Alumno</th>${cols.map((k,i)=>`<th><button class="fill" data-fill="${k.id}">${ses?i+1:'C'+capIdx(e.comp,k.id)}<br>${cot?'Sí':'A'} ↓</button></th>`).join('')}${ses?'<th>Nota</th>':''}</tr></thead>
-  <tbody>${al.map(s=>{const g=ses&&sesNota(e,s.id);return`<tr><td><button class="nm" data-aob="${s.id}">${esc(s.ap.split(' ')[0])} ${esc(s.nom.split(' ')[0])}</button>${e.ob[s.id]?`<div class="mini">${esc(e.ob[s.id])}</div>`:''}</td>${cols.map(k=>{const v=(e.m[s.id]||{})[k.id]||'';return`<td><button class="ck ${v}" data-mk="${s.id}|${k.id}">${v==='s'?'Sí':v==='n'?'No':v}</button></td>`}).join('')}${ses?`<td>${g?lvB(g.l):'<span class="mini">–</span>'}</td>`:''}</tr>`}).join('')}</tbody></table></div>
+  <tbody>${al.map(s=>{const g=ses&&sesNota(e,s.id),st=npOf(e,s.id);return`<tr><td><button class="nm" data-aob="${s.id}">${esc(s.ap.split(' ')[0])} ${esc(s.nom.split(' ')[0])}</button>${e.ob[s.id]?`<div class="mini">${esc(e.ob[s.id])}</div>`:''}</td>${st?`<td colspan="${cols.length}"><button class="npb ${st}" data-aob="${s.id}">${esc(npEtq(e,s.id))}</button></td>`:cols.map(k=>{const v=(e.m[s.id]||{})[k.id]||'';return`<td><button class="ck ${v}" data-mk="${s.id}|${k.id}">${v==='s'?'Sí':v==='n'?'No':v}</button></td>`}).join('')}${ses?`<td>${g?lvB(g.l):'<span class="mini">–</span>'}</td>`:''}</tr>`}).join('')}</tbody></table></div>
   <div class="row"><button class="btn" id="evBack2">Listo</button><button class="btn sec" id="evDel">Eliminar sesión</button></div>`;
 }
 function hojaSes(){
   const e=D.evd.find(x=>x.id===evdId);if(!e)return;
   sheet(`<h3>Editar sesión</h3><div class="sub">Use el título y los criterios de su propio método. Los cambios valen para todas las secciones de esta sesión.</div>
+  <label for="sEv">Tipo de evidencia</label><select class="f" id="sEv">${EVT.map(x=>`<option value="${x[0]}" ${x[0]===evTipo(e)?'selected':''}>${x[1]}</option>`).join('')}</select>
   <label for="sTit">Título de la sesión o evidencia</label><input class="f" id="sTit" value="${esc(e.tit)}">
   ${e.crit?`<label for="sCr">Criterios (uno por línea)</label><textarea id="sCr" style="min-height:140px">${esc(e.crit.map(k=>k.t).join('\n'))}</textarea><div class="mini">Si borra un criterio, se borran sus marcas.</div>`:''}
   <div class="row"><button class="btn" id="sOk">Guardar</button><button class="btn sec" data-close>Cancelar</button></div>`);
@@ -656,6 +678,7 @@ function hojaNewEvd(){
   const hecho=k=>D.evd.some(e=>e.clases.includes(c.id)&&e.p===p&&e.caps.includes(k.id)),cap0=cp.find(k=>!hecho(k))||cp[0];
   const hs=D.clases.filter(x=>{const y=aula(x.aula);return x.area===c.area&&y.col===a.col&&y.niv===a.niv&&y.gr===a.gr&&y.per===a.per}).sort((x,y)=>aula(x.aula).sec.localeCompare(aula(y.aula).sec));
   sheet(`<h3>Registrar sesión</h3><div class="sub">${esc(cS(co))} · ${esc(perL(a)[p])} · ${esc(areaS(c))}</div>
+  <label for="eEv">Tipo de evidencia</label><select class="f" id="eEv">${EVT.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>
   <label for="eTit">Título (a su manera)</label><input class="f" id="eTit" placeholder="Ej.: Sesión 3: Tejemos vinchas para el cabello">
   <div class="sel" style="margin:12px 0 0"><select id="eUn" aria-label="Unidad">${U.map(u=>`<option value="${u.n}" ${u===uDef?'selected':''}>${uName(u)}</option>`).join('')}</select><select id="eTipo" aria-label="Instrumento"><option value="cot">Lista de cotejo con criterios (Sí/No)</option><option value="esc">Nota directa AD, A, B, C</option></select></div>
   <div id="bCot"><label>Capacidad que evalúa</label><div class="ac col" id="eCap1">${cp.map(k=>`<label><input type="radio" name="cap1" value="${k.id}" ${k===cap0?'checked':''}> C${capIdx(co,k.id)}. ${esc(k.t)}${hecho(k)?' <span class="tag">ya tiene sesión</span>':''}</label>`).join('')}</div>
@@ -713,7 +736,7 @@ function renderRAE(m,c){
 }
 /* ---- Diagnóstico: Unidad 0. Es línea base, no suma al logro ni va al SIAGIE ---- */
 const diagEvds=(c,co)=>D.evd.filter(e=>e.clases.includes(c.id)&&e.comp===co&&e.diag);
-function diagCap(c,co,kid,sid){let s=0,n=0;diagEvds(c,co).forEach(e=>{if(e.crit){if(e.caps[0]!==kid)return;const g=sesNota(e,sid);if(g){s+=VAL[g.l];n++}return}const v=(e.m[sid]||{})[kid];if(v){s+=VAL[v];n++}});pdOf(c).forEach(x=>{const l=pdCap(x,kid,sid);if(l){s+=VAL[l];n++}});return n?toL(s/n):null}
+function diagCap(c,co,kid,sid){let s=0,n=0;diagEvds(c,co).forEach(e=>{if(e.crit){if(e.caps[0]!==kid)return;const g=sesNota(e,sid);if(g){s+=VAL[g.l];n++}return}const st=npOf(e,sid);if(st==='ju')return;const v=st==='np'?'C':(e.m[sid]||{})[kid];if(v){s+=VAL[v];n++}});pdOf(c).forEach(x=>{const l=pdCap(x,kid,sid);if(l){s+=VAL[l];n++}});return n?toL(s/n):null}
 const diagComp=(c,co,sid)=>agg(capsOf(c,co).map(k=>diagCap(c,co,k.id,sid)).filter(Boolean).map(l=>VAL[l]));
 const esRef=c=>['mat','com'].includes(c.area);
 function diagData(c){const a=aula(c.aula),cols=evalComps(c);
@@ -812,6 +835,7 @@ function renderAj(m){
 
   <h2 style="margin-top:24px">Cálculo del logro</h2><div class="hint">Las capacidades salen de sus evidencias; el logro de la competencia, de sus capacidades; el del área, de sus competencias. Usted siempre puede ajustar el resultado.</div>
   <div class="sel"><select id="cfgCalc" aria-label="Método de cálculo"><option value="prom" ${D.cfg.calc!=='moda'?'selected':''}>Promedio redondeado, como la plantilla R.A.E.: AD 4, A 3, B 2, C 1</option><option value="moda" ${D.cfg.calc==='moda'?'selected':''}>Nivel más frecuente (moda)</option></select></div>
+  <label for="cfgTmax">Tardanza que se considera falta</label><select class="f" id="cfgTmax">${[[0,'No aplicar: siempre queda como tardanza'],[15,'Más de 15 min = falta'],[20,'Más de 20 min = falta'],[30,'Más de 30 min = falta'],[45,'Más de 45 min = falta'],[60,'Más de 60 min = falta']].map(([v,t])=>`<option value="${v}" ${+D.cfg.tmax===v?'selected':''}>${t}</option>`).join('')}</select><div class="mini">Al marcar tardanza se toma la hora de llegada; si pasa este límite, queda como falta con el motivo escrito.</div>
   <label for="cfgCot">Nota de una sesión con lista de cotejo</label><select class="f" id="cfgCot"><option value="1,0.75,0.5" ${D.cfg.cot.join()==='1,0.75,0.5'?'selected':''}>Todos Sí = AD; 75 % = A; 50 % = B; menos = C</option><option value="1,0.6,0.4" ${D.cfg.cot.join()==='1,0.6,0.4'?'selected':''}>Todos Sí = AD; 60 % = A; 40 % = B; menos = C</option><option value="1.01,0.75,0.5" ${D.cfg.cot.join()==='1.01,0.75,0.5'?'selected':''}>Sin AD automático; 75 % = A; 50 % = B; menos = C</option></select>
 
   <h2 style="margin-top:24px">Catálogo de observaciones</h2><div class="hint">Sus observaciones de conducta y participación, válidas en todas sus áreas. Las palabras clave sirven para la voz y el texto.</div>
@@ -1066,9 +1090,9 @@ ${G()?`  <div class="cols"><div class="rch"><h3>Asistencia por alumno</h3><div c
 const sesOf=c=>{const a=aula(c.aula),p=perI(a);return D.evd.filter(e=>e.clases.includes(c.id)&&e.p===p).sort((x,y)=>x.un-y.un||x.ts-y.ts)};
 function docSes(c){const a=aula(c.aula),E=sesOf(c),e=E.find(x=>x.id===rpS)||E[0];if(!e)return`<div class="rp">${rpHead(c,'EVALUACIÓN DE SESIÓN')}<p>No hay sesiones en este periodo.</p></div>`;
   const ses=!!e.crit,cols=ses?e.crit:e.caps.map(id=>({id,t:(capsAll(e.comp).find(k=>k.id===id)||{}).t||''})),U=unis(a).find(u=>u.n===e.un)||{n:e.un},f={AD:0,A:0,B:0,C:0};let nv=0;
-  const rows=a.al.map((s,i)=>{const m=e.m[s.id]||{},g=ses?sesNota(e,s.id):null;if(g){f[g.l]++;nv++}if(!ses)cols.forEach(k=>{if(m[k.id]){f[m[k.id]]++;nv++}});
-    return`<tr><td>${i+1}</td><td class="t">${esc(s.ap.toUpperCase())}, ${esc(s.nom)}</td>${cols.map(k=>{const v=m[k.id]||'';return`<td>${v==='s'?'Sí':v==='n'?'<span class="miss">No</span>':v}</td>`}).join('')}${ses?`<td><b>${g?g.l:''}</b></td><td>${g?g.y+'/'+g.n:''}</td>`:''}<td class="t">${esc(e.ob[s.id]||'')}</td></tr>`}).join('');
-  return`<div class="rp">${rpHead(c,ses?'LISTA DE COTEJO':'REGISTRO DE EVIDENCIA',`<tr><td>Sesión:</td><td class="v" colspan="7">${esc(e.tit)}</td></tr><tr><td>Competencia:</td><td class="v" colspan="3">${esc(cN(e.comp,a.niv))}</td><td>Unidad:</td><td class="v" colspan="3">${esc(uName(U))}${e.diag?' (no suma al logro)':''}</td></tr>${ses?`<tr><td>Capacidad:</td><td class="v" colspan="7">C${capIdx(e.comp,e.caps[0])}. ${esc((capsAll(e.comp).find(k=>k.id===e.caps[0])||{}).t||'')}</td></tr>`:''}`)}
+  const rows=a.al.map((s,i)=>{const st=npOf(e,s.id),m=st==='np'&&!ses?Object.fromEntries(cols.map(k=>[k.id,'C'])):st==='ju'?{}:(e.m[s.id]||{}),g=ses?sesNota(e,s.id):null;if(g){f[g.l]++;nv++}if(!ses)cols.forEach(k=>{if(m[k.id]){f[m[k.id]]++;nv++}});
+    return`<tr><td>${i+1}</td><td class="t">${esc(s.ap.toUpperCase())}, ${esc(s.nom)}</td>${cols.map(k=>{const v=m[k.id]||'';return`<td>${v==='s'?'Sí':v==='n'?'<span class="miss">No</span>':v}</td>`}).join('')}${ses?`<td><b>${g?g.l:''}</b></td><td>${g?g.y+'/'+g.n:''}</td>`:''}<td class="t">${st?'<b>'+esc(npEtq(e,s.id))+'</b> ':''}${esc(e.ob[s.id]||'')}</td></tr>`}).join('');
+  return`<div class="rp">${rpHead(c,ses?'LISTA DE COTEJO':'REGISTRO DE EVIDENCIA',`<tr><td>Evidencia:</td><td class="v" colspan="7">${esc(evTN(e))}: ${esc(e.tit)}</td></tr><tr><td>Competencia:</td><td class="v" colspan="3">${esc(cN(e.comp,a.niv))}</td><td>Unidad:</td><td class="v" colspan="3">${esc(uName(U))}${e.diag?' (no suma al logro)':''}</td></tr>${ses?`<tr><td>Capacidad:</td><td class="v" colspan="7">C${capIdx(e.comp,e.caps[0])}. ${esc((capsAll(e.comp).find(k=>k.id===e.caps[0])||{}).t||'')}</td></tr>`:''}`)}
   ${ses?`<div class="rch"><h3>Criterios de evaluación</h3>${e.crit.map((k,i)=>`<div style="font-size:9px">C${i+1}. ${esc(k.t)}</div>`).join('')}</div>`:''}
   <table class="rpg2"><thead><tr><th>N.°</th><th>Apellidos y nombres</th>${cols.map((k,i)=>`<th title="${esc(k.t)}">${ses?'C'+(i+1):'C'+capIdx(e.comp,k.id)}</th>`).join('')}${ses?'<th>Nota</th><th>Sí</th>':''}<th>Observación</th></tr></thead><tbody>${rows}</tbody></table>
 ${G()?`  <div class="cols">${ses?`<div class="rch"><h3>Logro por criterio (% de Sí)</h3>${e.crit.map((k,i)=>{const mk=a.al.filter(s=>(e.m[s.id]||{})[k.id]),y=mk.filter(s=>e.m[s.id][k.id]==='s').length;return hbar('C'+(i+1)+'. '+esc(k.t),[[y,'#1e7a4f'],[mk.length-y,'#c2185b']],mk.length,pct(y,mk.length)+'% Sí')}).join('')}</div>`:''}
@@ -1260,11 +1284,11 @@ function aluRange(a){const t=new Date(),y=t.getFullYear(),m=t.getMonth();
   return[aluD1||ymd(new Date(y,m,1)),aluD2||ymd(t)]}
 const fmtF=f=>{const[y,m,d]=f.split('-');return`${+d}/${+m}/${y}`};
 function aluData(id){const r=aluFind(id);if(!r)return null;const{a,s}=r,[d1,d2]=aluRange(a),cls=D.clases.filter(c=>c.aula===a.id),inR=f=>f>=d1&&f<=d2;
-  const ids=[...new Set(cls.map(asisId))],A=[];ids.forEach(id=>Object.keys(D.asis).forEach(k=>{const[kid,f]=k.split('|');if(kid===id&&inR(f)){const c=cls.find(x=>asisId(x)===id);A.push({f,c,v:D.asis[k][s.id]||'P'})}}));
+  const ids=[...new Set(cls.map(asisId))],A=[];ids.forEach(id=>Object.keys(D.asis).forEach(k=>{const[kid,f]=k.split('|');if(kid===id&&inR(f)){const c=cls.find(x=>asisId(x)===id);A.push({f,c,v:D.asis[k][s.id]||'P',d:(D.asisD[k]||{})[s.id]||null})}}));
   A.sort((x,y)=>x.f.localeCompare(y.f));
   const O=D.inc.filter(x=>x.al===s.id&&inR(x.fecha)).sort((x,y)=>(x.fecha+x.hora).localeCompare(y.fecha+y.hora));
-  const E=[];D.evd.forEach(e=>{const c=cls.find(c=>e.clases.includes(c.id));if(!c||!e.m[s.id])return;const f=ymd(new Date(e.ts));if(!inR(f))return;
-    const n=e.crit?sesNota(e,s.id):null,v=e.crit?(n?n.l:''):Object.values(e.m[s.id]).filter(Boolean).join(', ');E.push({f,c,e,v,det:e.crit&&n?`${n.y} de ${n.n} criterios`:''})});
+  const E=[];D.evd.forEach(e=>{const c=cls.find(c=>e.clases.includes(c.id));if(!c||!(e.m[s.id]||npOf(e,s.id)))return;const f=ymd(new Date(e.ts));if(!inR(f))return;
+    const w=evWhy(e,s.id);if(w)E.push({f,c,e,...w})});
   E.sort((x,y)=>x.f.localeCompare(y.f));
   const L=cls.map(c=>{const p=perI(a);return{c,comps:evalComps(c).map(co=>({co,g:logro(c,p,co,s.id)})),la:logroArea(c,p,s.id)}});
   return{a,s,d1,d2,A,O,E,L,F:A.filter(x=>x.v==='F').length,T:A.filter(x=>x.v==='T').length}}
@@ -1274,17 +1298,34 @@ function aluBody(d,forDoc){const{a,s,A,O,E,L}=d,pos=O.filter(x=>catOf(x.inc).pos
   <h4>Nivel de logro actual (${esc(perL(a)[perI(a)])})</h4>
   <table class="${forDoc?'rpg2':'est2'}"><thead><tr><th>Área</th><th>Competencias</th><th>Logro del área</th></tr></thead><tbody>${L.map(x=>`<tr><td class="t">${esc(areaN(x.c))}</td><td class="t">${x.comps.map(k=>`${esc(cS(k.co))}: <b>${k.g?k.g.l:'–'}</b>`).join(' · ')}</td><td><b>${x.la||'–'}</b></td></tr>`).join('')}</tbody></table>
   <h4>Evaluaciones en el rango</h4>
-  ${E.length?`<table class="${forDoc?'rpg2':'est2'}"><thead><tr><th>Fecha</th><th>Área</th><th>Sesión o evidencia</th><th>Resultado</th></tr></thead><tbody>${E.map(x=>`<tr><td>${fmtF(x.f)}</td><td class="t">${esc(areaS(x.c))}</td><td class="t">${esc(x.e.tit)}</td><td><b>${esc(x.v)}</b>${x.det?' <small>('+x.det+')</small>':''}</td></tr>`).join('')}</tbody></table>`:'<div class="mini">Sin evaluaciones registradas en estas fechas.</div>'}
+  ${E.length?`<div class="evsc"><table class="${forDoc?'rpg2':'est2'} evw"><thead><tr><th>Fecha</th><th>Área</th><th>Evidencia y capacidad evaluada</th><th>Nota</th><th>Por qué tiene esa nota</th></tr></thead><tbody>${E.map(x=>`<tr${x.st==='np'?' class="np"':''}><td>${fmtF(x.f)}</td><td class="t">${esc(areaS(x.c))}</td><td class="t">${nrm2(x.e.tit).startsWith(nrm2(evTN(x.e).split(' ')[0]))?`<b>${esc(x.e.tit)}</b>`:`<b>${esc(evTN(x.e))}:</b> ${esc(x.e.tit)}`}<div class="evc">${x.caps.map(k=>`Capacidad: ${esc(k)}`).join('<br>')}</div></td><td class="evn">${x.res}</td><td class="t">${x.why}${x.ob?`<div class="evo">Nota del docente: ${esc(x.ob)}</div>`:''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="mini">Cómo se pone la nota en una lista de cotejo: ${Math.round(D.cfg.cot[0]*100)} % de criterios cumplidos = AD; ${Math.round(D.cfg.cot[1]*100)} % o más = A; ${Math.round(D.cfg.cot[2]*100)} % o más = B; menos = C. Si no presentó o no rindió la evidencia, se registra C. Si faltó con justificación, no cuenta.</div>`:'<div class="mini">Sin evaluaciones registradas en estas fechas.</div>'}
   <h4>Comportamiento: lo que debe mejorar (${O.length-pos})</h4>
   ${obsT(O.filter(x=>!catOf(x.inc).pos),forDoc)}
   <h4>Comportamiento: lo destacado (${pos})</h4>
   ${obsT(O.filter(x=>catOf(x.inc).pos),forDoc)}
   <h4>Detalle de asistencia (${A.length} registros: ${P-d.T} a tiempo, ${d.T} tardanzas, ${d.F} faltas)</h4>
   ${asisDet(A,forDoc)}`}
+/* Explica cada nota: tipo de evidencia, capacidad y motivo legible */
+function evWhy(e,sid){const w=evWhy0(e,sid);if(w&&e.diag)w.why+='<div class="evc">Evaluación diagnóstica (Unidad 0): no suma al logro del periodo.</div>';return w}
+function evWhy0(e,sid){const st=npOf(e,sid),ob=(e.ob||{})[sid]||'',cn=id=>{const k=capsAll(e.comp).find(k=>k.id===id);return k?'C'+capIdx(e.comp,id)+'. '+k.t:''},lt=l=>`<b class="lv ${l}">${l}</b>`;
+  if(e.crit){const caps=[cn(e.caps[0])];
+    if(st==='np')return{st,caps,ob,res:lt('C'),why:`<b>${esc(npTxt(e))}.</b> Por eso se registró C.`};
+    if(st==='ju')return{st,caps,ob,res:'—',why:'Faltó con justificación: esta evidencia no cuenta para su promedio.'};
+    const n=sesNota(e,sid);if(!n)return null;const m=e.m[sid]||{},ok=e.crit.filter(k=>m[k.id]==='s'),no=e.crit.filter(k=>m[k.id]==='n');
+    return{st,caps,ob,res:lt(n.l),why:`Cumplió <b>${n.y} de ${n.n}</b> criterios (${Math.round(n.y*100/n.n)} %).${ok.length?`<div class="evok">${ok.map(k=>'✓ '+esc(k.t)).join('<br>')}</div>`:''}${no.length?`<div class="evno">${no.map(k=>'✗ '+esc(k.t)).join('<br>')}</div>`:''}`}}
+  const caps=e.caps.map(cn);
+  if(st==='np')return{st,caps,ob,res:e.caps.map(k=>'C'+capIdx(e.comp,k)+' '+lt('C')).join('<br>'),why:`<b>${esc(npTxt(e))}.</b> Por eso se registró C en cada capacidad.`};
+  if(st==='ju')return{st,caps,ob,res:'—',why:'Faltó con justificación: esta evidencia no cuenta para su promedio.'};
+  const m=e.m[sid]||{};if(!e.caps.some(k=>m[k]))return null;
+  return{st,caps,ob,res:e.caps.map(k=>'C'+capIdx(e.comp,k)+' '+(m[k]?lt(m[k]):'–')).join('<br>'),why:`Calificación directa del docente por capacidad (AD, A, B, C).${e.caps.some(k=>!m[k])?' Las capacidades con – no se calificaron.':''}`}}
 const obsT=(L,forDoc)=>L.length?`<table class="${forDoc?'rpg2':'est2'}"><thead><tr><th>Fecha</th><th>Hora</th><th>Área</th><th>Observación</th><th>Nota</th></tr></thead><tbody>${L.map(x=>`<tr><td>${fmtF(x.fecha)}</td><td>${esc(x.hora)}</td><td class="t">${esc(areaS(D.clases.find(c=>c.id===x.clase)||{area:x.area}))}</td><td class="t">${esc(x.txt)}</td><td class="t">${esc(x.nota||'')}</td></tr>`).join('')}</tbody></table>`:'<div class="mini">Ninguna en estas fechas.</div>';
 const MESC=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Set','Oct','Nov','Dic'];
 function asisDet(A,forDoc){if(!A.length)return'<div class="mini">No hay días con lista tomada en estas fechas.</div>';const M={};A.forEach(x=>{const k=x.f.slice(0,7);(M[k]=M[k]||[]).push(x)});
-  return`<div class="adl"><span><i class="ad P">P</i>Asistió</span><span><i class="ad T">T</i>Tardanza</span><span><i class="ad F">F</i>Falta</span></div><table class="${forDoc?'rpg2':'est2'} adt"><tbody>${Object.entries(M).map(([k,L])=>`<tr><td class="t"><b>${MESC[+k.slice(5)-1]} ${k.slice(0,4)}</b></td><td class="t">${L.map(x=>`<span class="ad ${x.v}" title="${esc(areaS(x.c))}">${+x.f.slice(8)}${esPrim(x.c)?'':'<small>'+esc(cS0(x.c))+'</small>'}</span>`).join('')}</td><td>${L.filter(x=>x.v==='F').length} F · ${L.filter(x=>x.v==='T').length} T</td></tr>`).join('')}</tbody></table>`}
+  return`<div class="adl"><span><i class="ad P">P</i>Asistió</span><span><i class="ad T">T</i>Tardanza</span><span><i class="ad F">F</i>Falta</span></div><table class="${forDoc?'rpg2':'est2'} adt"><tbody>${Object.entries(M).map(([k,L])=>`<tr><td class="t"><b>${MESC[+k.slice(5)-1]} ${k.slice(0,4)}</b></td><td class="t">${L.map(x=>`<span class="ad ${x.v}" title="${esc(areaS(x.c))}">${+x.f.slice(8)}${esPrim(x.c)?'':'<small>'+esc(cS0(x.c))+'</small>'}</span>`).join('')}</td><td>${L.filter(x=>x.v==='F').length} F · ${L.filter(x=>x.v==='T').length} T</td></tr>`).join('')}</tbody></table>${asisInc(A,forDoc)}`}
+function asisInc(A,forDoc){const L=A.filter(x=>x.v!=='P');if(!L.length)return'';
+  return`<div class="mini" style="margin:10px 0 4px"><b>Detalle de tardanzas y faltas</b></div><div class="evsc"><table class="${forDoc?'rpg2':'est2'} evw"><thead><tr><th>Fecha</th><th>Clase</th><th>Registro</th><th>Llegada</th><th>Motivo o justificación</th></tr></thead><tbody>${L.map(x=>{const d=x.d||{},ini=d.ini||x.c.ini,mn=minsD(ini,d.h);
+    return`<tr${x.v==='F'&&!d.j?' class="np"':''}><td>${fmtF(x.f)}</td><td class="t">${esc(areaS(x.c))}<br><small>${esc(ini)}–${esc(x.c.fin||'')}</small></td><td><b>${x.v==='F'?'Falta':'Tardanza'}</b>${d.j?'<br><small>'+JUS[d.j]+'</small>':''}</td><td>${d.h?d.h+'<br><small>'+mn+' min tarde</small>':'–'}</td><td class="t">${esc(d.mot||(x.v==='F'?(d.j?'':'No asistió a la clase'):''))}${d.j?`<div class="evok">${x.v==='F'?'Falta':'Tardanza'} ${JUS[d.j].toLowerCase()}</div>`:''}</td></tr>`}).join('')}</tbody></table></div>`}
 const cS0=c=>(AR(c.area).s||AR(c.area).n||'').slice(0,3);
 function renderAlu(m){const d=aluData(aluId);if(!d){view='inicio';render();return}
   m.innerHTML=`<button class="back" id="aluBack">← Inicio</button><h2>Ficha del estudiante</h2>
@@ -1296,7 +1337,7 @@ function aluRngUI(d){return`<div class="chips">${[['ini','Desde el inicio de cla
   ${aluR==='ini'?`<div class="mini">Inicio de clases en ${esc(d.a.col)}: <input type="date" id="alIni" value="${iniCl(d.a)}" aria-label="Inicio de clases" style="width:auto"> (se guarda para este colegio)</div>`:''}
 `}
 const aluDoc=d=>`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Ficha ${esc(d.s.ap)}</title><style>${REPCSS}${RCSS}${ALCSS}@page{size:A4;margin:12mm}body{margin:0}</style></head><body><div class="rp" style="min-width:0">${(()=>{const inst=instOf(d.a);return`<div class="rph"><div class="rpl"><b>${esc(inst.dre||'DIRECCIÓN REGIONAL DE EDUCACIÓN')}</b><br>${esc(inst.ugel||'UNIDAD DE GESTIÓN EDUCATIVA LOCAL')}<br>${esc(d.a.col)}<br>${esc(inst.lugar||'')}</div><div class="rpt"><h1>FICHA DEL ESTUDIANTE</h1><div style="text-align:center;font-size:10px">Docente: ${esc(D.docente||'')}</div></div></div>`})()}${aluBody(d,true)}${rpFoot(D.clases.find(c=>c.aula===d.a.id))}</div></body></html>`;
-const ALCSS=`.alh{display:grid;gap:2px;margin:6px 0 10px}.alh b{font-size:18px}.alh span{font-size:13px;opacity:.75}.alk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}.alk div{border:1px solid #d9dee8;border-radius:10px;padding:8px;text-align:center}.alk b{display:block;font-size:20px}.alk span{font-size:11px;opacity:.75}
+const ALCSS=`.evw td{vertical-align:top}.evw td.t{text-align:left}.evsc{overflow-x:auto}.evw .lv{display:inline-block;min-width:24px;padding:2px 5px;border-radius:6px;color:#fff;font-weight:700;text-align:center}.evw .lv.AD{background:#1e7a4f}.evw .lv.A{background:#2563eb}.evw .lv.B{background:#b7791f}.evw .lv.C{background:#c2185b}.evw tr.np td{background:#fdf2f6}.evc{font-size:.95em;opacity:.75;margin-top:3px}.evok{color:#1e7a4f;font-size:.95em;margin-top:4px}.evno{color:#c2185b;font-size:.95em;margin-top:2px}.evo{font-size:.95em;font-style:italic;margin-top:4px}.evn{text-align:center;white-space:nowrap}.alh{display:grid;gap:2px;margin:6px 0 10px}.alh b{font-size:18px}.alh span{font-size:13px;opacity:.75}.alk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}.alk div{border:1px solid #d9dee8;border-radius:10px;padding:8px;text-align:center}.alk b{display:block;font-size:20px}.alk span{font-size:11px;opacity:.75}
 .rp .alh b{font-size:13px}.rp .alh span{font-size:9px}.rp .alk{grid-template-columns:repeat(6,1fr)}.rp .alk b{font-size:13px}.rp .alk span{font-size:8px}.rp h4{font-size:11px;margin:10px 0 4px}.alr{display:grid;gap:6px;margin:6px 0 12px}
 .ad{display:inline-flex;align-items:baseline;gap:1px;min-width:26px;justify-content:center;margin:2px;padding:2px 4px;border-radius:6px;font-size:12px;font-weight:700;background:#dcfce7;color:#166534;font-style:normal}.ad small{font-size:8px;font-weight:600;opacity:.7}.ad.T{background:#fef3c7;color:#92400e}.ad.F{background:#fee2e2;color:#b91c1c}.adl{display:flex;gap:12px;font-size:12px;margin:2px 0 6px}.adl .ad{min-width:20px}.adt td{white-space:normal!important}.rp .ad{font-size:9px;min-width:18px;padding:1px 3px;margin:1px}`;
 {const st=document.createElement('style');st.textContent=ALCSS;document.head.appendChild(st)}
@@ -1408,7 +1449,11 @@ $('#ctx').onclick=()=>{
 $('#main').onclick=e=>{
   const s=e.target.closest('[data-s]');
   if(s){const id=s.dataset.s;
-    if(mode==='asis'){const A=asis();A[id]=!A[id]?'F':A[id]==='F'?'T':'';if(!A[id])delete A[id];save();render();return}
+    if(mode==='asis'){const A=asis(),k=asisKey(),c=clase(),dd=asD(k);
+      if(!A[id]){A[id]='F';delete dd[id]}
+      else if(A[id]==='F'&&!dd[id]){const h=hm(new Date()),mn=minsD(c.ini,h);A[id]='T';dd[id]={h,ini:c.ini};if(D.cfg.tmax&&mn>D.cfg.tmax){A[id]='F';dd[id].mot=motFalta(h,mn,c);toast('Llegó '+mn+' min tarde: queda como falta')}}
+      else{hojaAsis(id);return}
+      save();render();return}
     if(mode==='ev'){hojaLogro(id);return}
     t0=Date.now();hojaAlumno(id);return}
   const go=e.target.closest('[data-go]');if(go){D.clase=go.dataset.go;sug=false;save();view='clase';mode='asis';evdId=pdId=null;render();return}
@@ -1416,7 +1461,7 @@ $('#main').onclick=e=>{
   if(e.target.id==='evBack'||e.target.id==='evBack2'){evdId=pdId=null;render();return}
   const mk=e.target.closest('[data-mk]');if(mk){const x=D.evd.find(a=>a.id===evdId);if(!x)return;const[sid,kid]=mk.dataset.mk.split('|'),C=CYC[x.tipo];x.m[sid]=x.m[sid]||{};const nv=C[(C.indexOf(x.m[sid][kid]||'')+1)%C.length];if(nv)x.m[sid][kid]=nv;else delete x.m[sid][kid];x.ts=x.ts||Date.now();save();if(x.crit){render();return}mk.className='ck '+nv;mk.textContent=nv==='s'?'Sí':nv==='n'?'No':nv;return}
   const fl=e.target.closest('[data-fill]');if(fl){const x=D.evd.find(a=>a.id===evdId);if(!x)return;const kid=fl.dataset.fill,v=x.tipo==='cot'?'s':'A',ch=[];alumnos().forEach(s=>{x.m[s.id]=x.m[s.id]||{};if(!x.m[s.id][kid]){x.m[s.id][kid]=v;ch.push(s.id)}});save();render();toast(`${ch.length} marcados con ${v==='s'?'Sí':v}`,()=>{ch.forEach(id=>delete x.m[id][kid]);save();render()});return}
-  const ao=e.target.closest('[data-aob]');if(ao){const x=D.evd.find(a=>a.id===evdId),s=alumnos().find(y=>y.id===ao.dataset.aob);if(!x||!s)return;sheet(`<h3>${esc(s.ap)}, ${esc(s.nom)}</h3><div class="sub">${esc(x.tit)}</div><label for="aObT">Observación</label><textarea id="aObT" data-aid="${x.id}" data-sid="${s.id}" placeholder="Ej.: Necesitó apoyo para cerrar el tejido">${esc(x.ob[s.id]||'')}</textarea><div class="row"><button class="btn" data-close>Listo</button></div>`);setTimeout(()=>$('#aObT').focus(),50);return}
+  const ao=e.target.closest('[data-aob]');if(ao){const x=D.evd.find(a=>a.id===evdId),s=alumnos().find(y=>y.id===ao.dataset.aob);if(!x||!s)return;const st=npOf(x,s.id);sheet(`<h3>${esc(s.ap)}, ${esc(s.nom)}</h3><div class="sub">${evTN(x)}: ${esc(x.tit)}</div><label>Estado de esta evidencia</label><div class="ac col" id="npL">${[['','Evaluado normalmente (con las casillas)'],['np',npTxt(x)+': cuenta como C'],['ju','Ausente justificado: no cuenta para el promedio']].map(([v,t])=>`<label><input type="radio" name="npS" value="${v}" data-aid="${x.id}" data-sid="${s.id}" ${st===v?'checked':''}> ${esc(t)}</label>`).join('')}</div><label for="aObT">Nota para la ficha (la verá el apoderado)</label><textarea id="aObT" data-aid="${x.id}" data-sid="${s.id}" placeholder="Ej.: Dejó en blanco las preguntas 3 y 4">${esc(x.ob[s.id]||'')}</textarea><div class="row"><button class="btn" data-close>Listo</button></div>`);setTimeout(()=>$('#aObT').focus(),50);return}
   if(e.target.id==='evDel'){const x=D.evd.find(a=>a.id===evdId);if(!x)return;D.evd=D.evd.filter(a=>a!==x);evdId=pdId=null;save();render();toast('Evidencia eliminada',()=>{D.evd.push(x);save();render()});return}
   if(e.target.id==='edCaps'){hojaCaps();return}
   if(e.target.id==='edSes'){hojaSes();return}
@@ -1457,6 +1502,7 @@ $('#main').onchange=e=>{const t=e.target;
   if(t.id==='areaSw'){D.clase=t.value;sug=false;evdId=pdId=null;save();render()}
   if(t.id==='estAmb'){estAmb=t.value;render()}
   if(t.id==='nNiv')fillNiv();
+  if(t.id==='cfgTmax'){D.cfg.tmax=+t.value;save();toast('Regla de tardanza actualizada')}
   if(t.id==='cfgCot'){D.cfg.cot=t.value.split(',').map(Number);save();toast('Nota de sesiones actualizada')}
   if(t.id==='cfgCalc'){D.cfg.calc=t.value;save();toast('Cálculo actualizado<small>Los logros ajustados a mano se mantienen</small>')}
 };
@@ -1471,8 +1517,8 @@ $('#sheet').onclick=e=>{
   if(e.target.id==='eOk2'){const c=clase(),a=aula(c.aula),co=compSel(c),tit=$('#eTit').value.trim(),caps=[...document.querySelectorAll('#eCap input:checked')].map(x=>x.value),cls=[...document.querySelectorAll('#eSe input:checked')].map(x=>x.value),u=unis(a).find(x=>x.n===+$('#eUn').value);
     const tipo=$('#eTipo').value,c1=(document.querySelector('#eCap1 input:checked')||{}).value,cr=$('#eCr').value.split('\n').map(x=>x.trim()).filter(Boolean);
     if(!tit||!cls.length||(tipo==='cot'?(!c1||!cr.length):!caps.length)){toast(tipo==='cot'?'Escriba el título, elija la capacidad y escriba al menos un criterio':'Escriba el título y elija al menos una capacidad');return}
-    const x=tipo==='cot'?{id:uid(),clases:cls,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo,caps:[c1],crit:cr.map(t=>({id:uid(),t})),m:{},ob:{},ts:Date.now()}:{id:uid(),clases:cls,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo,caps,m:{},ob:{},ts:Date.now()};D.evd.push(x);evdId=x.id;save();closeSheet();render();$('#main').scrollTop=0;return}
-  if(e.target.id==='sOk'){const x=D.evd.find(a=>a.id===evdId);if(!x)return;const t=$('#sTit').value.trim();if(t)x.tit=t;
+    const x=tipo==='cot'?{id:uid(),clases:cls,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,ev:$('#eEv').value,tipo,caps:[c1],crit:cr.map(t=>({id:uid(),t})),m:{},np:{},ob:{},ts:Date.now()}:{id:uid(),clases:cls,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,ev:$('#eEv').value,tipo,caps,m:{},np:{},ob:{},ts:Date.now()};D.evd.push(x);evdId=x.id;save();closeSheet();render();$('#main').scrollTop=0;return}
+  if(e.target.id==='sOk'){const x=D.evd.find(a=>a.id===evdId);if(!x)return;const t=$('#sTit').value.trim();if(t)x.tit=t;x.ev=$('#sEv').value;
     if(x.crit){const L=$('#sCr').value.split('\n').map(y=>y.trim()).filter(Boolean);if(!L.length){toast('Deje al menos un criterio');return}const nc=L.map((t,i)=>x.crit[i]?{id:x.crit[i].id,t}:{id:uid(),t}),ids=new Set(nc.map(k=>k.id));Object.values(x.m).forEach(r=>Object.keys(r).forEach(k=>{if(!ids.has(k))delete r[k]}));x.crit=nc}
     save();closeSheet();render();return}
   if(e.target.id==='unOk'){const a=aula(e.target.dataset.aid);a.uni=perL(a).map((p,i)=>+$('#un'+i).value);D.evd.forEach(x=>{if(x.clases.some(id=>(D.clases.find(c=>c.id===id)||{}).aula===a.id)){const u=unis(a).find(y=>y.n===x.un);if(u)x.p=u.p}});save();closeSheet();render();return}
@@ -1486,17 +1532,28 @@ $('#sheet').onclick=e=>{
   if(e.target.id==='okPick'){if(!pick.size)return;registrar([...pick],e.target.dataset.c,'voz o texto',e.target.dataset.n);pick.clear();return}
   const one=e.target.closest('[data-one]');if(one){if(one.dataset.c)registrar([one.dataset.one],one.dataset.c,'voz o texto',one.dataset.n);else hojaAlumno(one.dataset.one,one.dataset.n);return}
   if(e.target.id==='eOk'){const x=D.inc.find(i=>i.id===e.target.dataset.id),c=D.cat.find(k=>k.id===$('#eInc').value);if(x&&c){x.inc=c.id;x.txt=c.t;x.nota=$('#eNota').value.trim();save()}closeSheet();render();return}
+  if(e.target.id==='asOk'){const sid=e.target.dataset.sid,A=asis(),dd=asD(asisKey()),c=clase(),st=(document.querySelector('input[name=asS]:checked')||{}).value||'',h=$('#asH').value,j=$('#asJ').value;let mot=$('#asMot').value.trim();
+    if(!st){delete A[sid];delete dd[sid]}else{A[sid]=st;if(st==='F'&&h&&!mot)mot=motFalta(h,minsD(c.ini,h),c);dd[sid]={h:h||'',ini:c.ini,mot,j};if(!h&&!mot&&!j)delete dd[sid]}
+    save();closeSheet();render();return}
   if(e.target.id==='eDel'){D.inc=D.inc.filter(i=>i.id!==e.target.dataset.id);save();closeSheet();render();return}
 };
-$('#sheet').onchange=e=>{if(e.target.id==='eTipo'){const c=e.target.value==='cot';$('#bCot').hidden=!c;$('#bEsc').hidden=c}};
+$('#sheet').onchange=e=>{if(e.target.name==='npS'){const x=D.evd.find(a=>a.id===e.target.dataset.aid);if(x){x.np=x.np||{};if(e.target.value)x.np[e.target.dataset.sid]=e.target.value;else delete x.np[e.target.dataset.sid];x.ts=x.ts||Date.now();save();render()}return}if(e.target.id==='eTipo'){const c=e.target.value==='cot';$('#bCot').hidden=!c;$('#bEsc').hidden=c}};
 $('#sheet').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='nCap'){e.preventDefault();$('#addCap').click()}};
-$('#sheet').oninput=e=>{
+$('#sheet').oninput=e=>{if(e.target.id==='asH'){const c=clase(),v=e.target.value;$('#asMin').textContent=v?minsD(c.ini,v)+' min después del inicio ('+c.ini+')':'';return}
   if(e.target.id==='aObT'){const x=D.evd.find(a=>a.id===e.target.dataset.aid);if(x){const v=e.target.value.trim();if(v)x.ob[e.target.dataset.sid]=v;else delete x.ob[e.target.dataset.sid];save()}return}
   if(e.target.id==='cdT'){const k=e.target.dataset.k,v=e.target.value.trim();if(v)D.cd[k]=v;else delete D.cd[k];save()}};
 $('#tUndo').onclick=()=>{if(undo){undo();undo=null}$('#toast').hidden=true};
 $('#txt').addEventListener('input',()=>{if(!t0)t0=Date.now()});
 $('#txt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();procesar($('#txt').value,'texto')}});
 
+
+function hojaAsis(sid){const c=clase(),A=asis(),dd=(D.asisD[asisKey()]||{})[sid]||{},s=alumnos().find(x=>x.id===sid),st=A[sid]||'',h=dd.h||(st==='T'?hm(new Date()):'');
+  sheet(`<h3>${esc(s.ap)}, ${esc(s.nom)}</h3><div class="sub">${fmtF(today())} · clase de ${c.ini} a ${c.fin}</div>
+  <label>Asistencia</label><div class="ac" id="asL">${[['','Presente'],['T','Tardanza'],['F','Falta']].map(([v,t])=>`<label><input type="radio" name="asS" value="${v}" ${st===v?'checked':''}> ${t}</label>`).join('')}</div>
+  <label for="asH">Hora de llegada</label><input class="f" type="time" id="asH" value="${h}"><div class="mini" id="asMin">${h?minsD(c.ini,h)+' min después del inicio ('+c.ini+')':'Si llegó tarde, ponga la hora de llegada.'}</div>
+  <label for="asMot">Motivo o detalle</label><input class="f" id="asMot" value="${esc(dd.mot||'')}" placeholder="Ej.: Llegó faltando 30 min para terminar; se consideró falta">
+  <label for="asJ">Justificación</label><select class="f" id="asJ"><option value="">Sin justificación</option>${Object.entries(JUS).map(([k,t])=>`<option value="${k}" ${dd.j===k?'selected':''}>${t}</option>`).join('')}</select>
+  <div class="row"><button class="btn" id="asOk" data-sid="${sid}">Guardar</button><button class="btn sec" data-close>Cancelar</button></div>`)}
 /* ---- Voz ---- */
 let dic=null,oyendo=false,buf='';
 const mic=$('#mic');
