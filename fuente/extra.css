@@ -140,3 +140,6 @@ table.pdm td{font-size:12px;vertical-align:top}.lnk{border:0;background:none;col
  .st,.opt{background:var(--app);border:1px solid var(--line)}
 }
 [hidden]{display:none!important}
+
+#obQ{width:100%;margin:6px 0 8px}.obn{background:var(--tile);border:1px dashed var(--band);border-radius:12px;padding:10px;margin-bottom:10px}.obn span{font-weight:700;font-size:14px}.obn small{color:var(--mut)}.obn .btn.pos{color:var(--ok)}
+.ib.nw{border-style:dashed;color:var(--band);background:transparent}
