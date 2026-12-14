@@ -1,0 +1,31 @@
+</head>
+<body>
+<div class="wrap">
+<div class="app" id="app">
+  <div class="top" id="top"><span class="tt">Registro Auxiliar</span><button class="tp" id="goPerfil2"><span class="av" id="avI">?</span>Mi perfil</button><button class="gear" id="gear" aria-label="Ajustes" title="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  <header>
+    <button class="ctx" id="ctx"><div><b id="cAula"></b><small id="cCol"></small><span class="sug" id="cSug">Sugerido por su horario</span></div><span class="chev">Cambiar</span></button>
+    <div class="seg" id="seg"><button data-m="asis" class="on">Asistencia</button><button data-m="inc">Observaciones</button><button data-m="ev">Evaluar</button></div>
+  </header>
+  <main id="main"></main>
+  <div class="bar" id="bar">
+    <input id="txt" placeholder="Escriba o dicte: «quispe no hizo la tarea»" autocomplete="off" enterkeyhint="send">
+    <button class="mic" id="mic" aria-label="Dictar por voz" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  </div>
+  <nav id="nav"><button data-v="inicio" class="on">Inicio</button><button data-v="clase">Clase</button><button data-v="resumen">Resumen</button><button data-v="registro">Registro</button><button data-v="reportes">Reportes</button></nav>
+  <div class="sheet" id="sheet" hidden><div class="sh" id="sh"></div></div>
+  <div class="toast" id="toast" hidden><div id="tMsg"></div><button id="tUndo">Deshacer</button></div>
+</div>
+<aside>
+  <h1>Registro Auxiliar de Evaluación por Competencias</h1>
+  <p>Registra las evidencias del progreso de cada estudiante, en cada área que el docente enseña, y calcula el logro solo.</p>
+  <ol>
+    <li><b>Capacidades:</b> cada competencia trae sus capacidades oficiales del CNEB. Se pueden apagar o agregar propias.</li>
+    <li><b>Sesiones por unidad:</b> cada periodo se divide en unidades (2 por defecto, más la Unidad 0 diagnóstica). Cada sesión lleva el título y los criterios del docente, evalúa una capacidad con lista de cotejo Sí/No y da a cada alumno una nota en esa capacidad. Puede aplicarse a varias secciones a la vez.</li>
+    <li><b>Cálculo:</b> sesiones → nota de cada capacidad → logro de la competencia → logro del área. Promedio AD 4, A 3, B 2, C 1, o nivel más frecuente. El docente puede ajustar cualquier logro.</li>
+    <li><b>R.A.E.:</b> la tabla por capacidades y logro, lista para copiar a Excel. Al SIAGIE se sube solo el logro por competencia de cada periodo.</li>
+    <li><b>Observaciones y asistencia:</b> siguen a dos toques, con voz o texto.</li>
+  </ol>
+  <p class="note">Norma: RVM 094-2020-MINEDU, modificada por RVM 048-2024-MINEDU. Nombres, notas y horarios de ejemplo; los datos quedan solo en este navegador.</p>
+</aside>
+</div>
