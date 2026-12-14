@@ -1,6 +1,6 @@
 
 /* ---- Pestaña Reportes: formatos listos para imprimir, PDF o Excel ---- */
-let rpMode='inst',rpT='asis',rpC=null,rpS=null,rpA='all';
+let rpAq='',rpMode='inst',rpT='asis',rpC=null,rpS=null,rpA='all';
 const RTIP=[['asis','Asistencia y observaciones'],['ses','Evaluación por sesión'],['rae','Reporte final R.A.E.'],['siagie','Formato para el SIAGIE'],['ficha','Ficha por alumno']];
 const RCSS=`.rch{margin:10px 0;page-break-inside:avoid}.rch h3{font-size:11px;margin:0 0 4px;text-transform:uppercase}.hb{display:flex;align-items:center;gap:6px;margin:2px 0;font-size:9px}.hb .hl{width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb .ht{flex:none;width:240px;height:11px;background:#eef0f5;display:flex}.hb .ht i{display:block;height:100%}.hb .hv{width:70px}
 .vb{display:flex;gap:14px;align-items:flex-end;height:120px;border-bottom:1px solid #000;padding:0 8px;margin-top:14px}.vb div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:9px}.vb i{display:block;width:34px}.vb b{font-size:10px}
@@ -73,17 +73,20 @@ ${G()?`  <h3 style="margin-top:10px">Evolución del logro del área</h3><div cla
   ${O.length?`<div class="rch"><h3>Historial</h3><table class="rpg2"><tbody>${O.slice().sort((x,y)=>(x.fecha+x.hora).localeCompare(y.fecha+y.hora)).map(x=>`<tr><td>${esc(x.fecha)}</td><td class="t">${esc(x.txt)}</td><td class="t">${esc(x.nota||'')}</td></tr>`).join('')}</tbody></table></div>`:''}
   ${cs.map(co=>{const t=D.cd[evK(c.id,cur,co,s.id)];return t?`<div style="font-size:9px;margin:3px 0"><b>${esc(cS(co))}:</b> ${esc(t)}</div>`:''}).join('')}
   ${rpFoot(c)}</div>`}
-const docFicha=c=>{const a=aula(c.aula),L=rpA==='all'?a.al:a.al.filter(s=>s.id===rpA);return L.map((s,i)=>(i?'<div class="pb"></div>':'')+fichaDoc(c,s)).join('')};
+const docFicha=c=>{const a=aula(c.aula),L=a.al.some(s=>s.id===rpA)?a.al.filter(s=>s.id===rpA):a.al;return L.map((s,i)=>(i?'<div class="pb"></div>':'')+`<div class="rp">${rpHead(c,'FICHA DEL ESTUDIANTE')}${aluBody(aluData(s.id),true)}${G()?fichaCharts(c,s):''}${rpFoot(c)}</div>`).join('')};
+const fichaCharts=(c,s)=>{const h=fichaDoc(c,s),i=h.indexOf('<div class="cols">');return i<0?'':'<h4>Gráficos</h4>'+h.slice(i,h.indexOf('<div class="rpdt">'))};
+const rpAres=a=>{const q=nrm2(rpAq);if(q.length<2)return'';const R=a.al.filter(s=>nrm2(s.ap+' '+s.nom).includes(q));return R.slice(0,10).map(s=>`<button class="opt" data-rpa="${s.id}"><b>${esc(s.ap)}, ${esc(s.nom)}</b></button>`).join('')||'<div class="mini">No se encontró.</div>'};
 
 const RDOC={asis:docAsis,ses:docSes,rae:docRae,siagie:docSiagie,ficha:docFicha};
-const fullDoc=(c,body)=>`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(RTIP.find(x=>x[0]===rpT)[1])} ${esc(aulaNom(aula(c.aula)))}</title><style>${REPCSS}${RCSS}@page{size:A4 landscape;margin:8mm}body{margin:0}</style></head><body>${body}</body></html>`;
+const fullDoc=(c,body)=>`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(RTIP.find(x=>x[0]===rpT)[1])} ${esc(aulaNom(aula(c.aula)))}</title><style>${REPCSS}${RCSS}${ALCSS}@page{size:A4 landscape;margin:8mm}body{margin:0}</style></head><body>${body}</body></html>`;
 function renderReps(m){
   const c=rpCl(),a=aula(c.aula),E=sesOf(c);rpC=c.id;
   m.innerHTML=`<h2>Reportes</h2><div class="chips">${RTIP.map(([k,t])=>`<button class="chip ${k===rpT?'on':''}" data-rpt="${k}">${t}</button>`).join('')}</div>
   <div class="seg2"><button class="${rpMode==='inst'?'on':''}" data-rpm="inst">Para la institución<br><small>solo registros</small></button><button class="${rpMode==='doc'?'on':''}" data-rpm="doc">Para mi control<br><small>con gráficos</small></button></div>
   <div class="sel"><select id="rpCs" aria-label="Clase">${D.clases.map(x=>{const y=aula(x.aula);return`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(aulaNom(y))} · ${esc(areaS(x))} · ${esc(y.col)}</option>`}).join('')}</select>${perSelect(a,'rpPs')}</div>
   ${rpT==='ses'?`<div class="sel"><select id="rpSs" aria-label="Sesión">${E.map(e=>`<option value="${e.id}" ${e.id===rpS?'selected':''}>U${e.un} · ${esc(cS(e.comp))} · ${esc(e.tit)}</option>`).join('')||'<option>Sin sesiones en este periodo</option>'}</select></div>`:''}
-  ${rpT==='ficha'?`<div class="sel"><select id="rpAs" aria-label="Alumno"><option value="all">Todos los alumnos (una página por alumno)</option>${a.al.map(s=>`<option value="${s.id}" ${s.id===rpA?'selected':''}>${esc(s.ap)}, ${esc(s.nom)}</option>`).join('')}</select></div>`:''}
+  ${rpT==='ficha'?(()=>{const s=a.al.find(x=>x.id===rpA);return`<div class="alr"><input class="f" id="rpAq" type="search" placeholder="Buscar alumno por apellido (${a.al.length} en ${esc(aulaNom(a))})" value="${esc(rpAq)}" autocomplete="off" aria-label="Buscar alumno"><div id="rpAr">${rpAres(a)}</div></div>
+  <div class="mini">${s?`Ficha de <b>${esc(s.ap)}, ${esc(s.nom)}</b> · <button class="lnk" data-rpall="1">ver todos (una página por alumno)</button>`:'Mostrando todos los alumnos, una página por alumno. Busque un apellido para ver solo uno.'}</div>${aluRngUI(aluData(s?s.id:a.al[0].id))}`})():''}
   <div class="mini">Encabezado (DRE, UGEL, lugar, docente): se toma de <button class="lnk" id="goPerfil">Mi perfil</button>.</div>
   <div class="row"><button class="btn" id="rpHtml">Descargar para imprimir o PDF</button><button class="btn sec" id="rpXls">Descargar Excel</button></div>
   <div class="rpw">${RDOC[rpT](c)}</div>
@@ -92,12 +95,16 @@ function renderReps(m){
 document.getElementById('main').addEventListener('click',e=>{if(view!=='reportes')return;const b=e.target.closest('button');if(!b)return;
   if(b.dataset.rpt){rpT=b.dataset.rpt;render();return}
   if(b.dataset.rpm){rpMode=b.dataset.rpm;render();return}
+  if(b.dataset.rpa){rpA=b.dataset.rpa;rpAq='';render();return}
+  if(b.dataset.rpall){rpA='all';render();return}
 });
 document.getElementById('main').addEventListener('change',e=>{if(view!=='reportes')return;const t=e.target;
   if(t.id==='rpCs'){rpC=t.value;rpS=null;rpA='all';render();return}
   if(t.id==='rpPs'){const c=rpCl();D.perSel[c.aula]=+t.value;rpS=null;save();render();return}
   if(t.id==='rpSs'){rpS=t.value;render();return}
-  if(t.id==='rpAs'){rpA=t.value;render();return}
+
 });
 
 {const st=document.createElement('style');st.textContent=REPCSS+RCSS+'.rp table{width:auto;font-size:9px}.rp th,.rp td{color:#000;line-height:1.1;vertical-align:middle}.rp .rpg td,.rp .rpg th{border:1px solid #000}.rp .rpb td,.rp .rpb th{border:1px solid #000;padding:2px 6px}.rp .rpd td{border-bottom:0;padding:1px 4px}.rp .rpd td.v{border:1px solid #000}.rpw .rp{zoom:.8}.rpw{overflow:auto;border:1px solid #ccd;border-radius:10px;margin:10px 0;background:#fff}.rpe{margin:8px 0}@media print{body.printing>*:not(main){display:none!important}body.printing main>*:not(.rpw){display:none!important}body.printing .rpw{overflow:visible;border:0}}';document.head.appendChild(st)}
+
+document.getElementById('main').addEventListener('input',e=>{if(e.target.id==='rpAq'){rpAq=e.target.value;const r=$('#rpAr'),c=rpCl();if(r)r.innerHTML=rpAres(aula(c.aula))}});
