@@ -8,7 +8,7 @@ function SEED(){
   const a2={id:'a2',col:'Colegio Santa Rosa',niv:'prim',gr:5,sec:'A',per:'tri',al:mk(['Aguilar Ríos, Mateo','Benites Cruz, Sofía','Chávez León, Adrián','Espinoza Paz, Valentina','Gutiérrez Sosa, Joaquín','Medina Rojas, Renata','Ortiz Lazo, Gael','Rojas Vera, Isabella','Torres Silva, Nicolás'])};
   const a3={id:'a3',col:'I.E. San Martín',niv:'sec',gr:1,sec:'A',per:'bim',al:mk(['Alanoca Cruz, Jimena','Arpasi Ticona, Kevin','Calizaya Rojas, Brenda','Choque Vilca, Yeferson','Flores Mamani, Ariana','Huanca Quispe, Elmer','Laura Condori, Milagros','Mamani Ccama, Jhoel','Pari Chura, Sheyla','Quispe Apaza, Rodrigo'])};
   const a4={id:'a4',col:'I.E. San Martín',niv:'sec',gr:1,sec:'B',per:'bim',al:mk(['Aduviri Paz, Yazmín','Aguilar Coila, Samir','Ancco Ramos, Elizabeth','Cahui Torres, Brandon','Coaquira Lima, Luz','Estaña Pino, Ricardo','Gómez Ari, Nayeli','Limachi Soto, Anthony','Ramos Tito, Greysi','Yupanqui Cruz, Diego'])};
-  const S={ver:11,aulas:[a1,a2,a3,a4],
+  const S={ver:12,aulas:[a1,a2,a3,a4],
     clases:[
       {id:'c1',aula:'a1',area:'mat',dias:[1,2,3,4,5],ini:'08:00',fin:'09:30'},
       {id:'c2',aula:'a1',area:'cyt',dias:[1,3],ini:'10:00',fin:'11:30'},
@@ -23,15 +23,15 @@ function SEED(){
     ],
     cat:CAT0.map(x=>({...x})),uso:{},inc:[],asis:{},ev:{},cd:{},perSel:{},comp:{},evd:[],pd:[],xar:{},xco:{},xac:{},xcap:{},cfg:{calc:'prom'},clase:null,seedCD:1};
   const AU={a1,a2,a3,a4},P=['A','A','B','A','AD','B','A','C','A','B','A','AD','B','A'];
-  const ses=(cl,co,u,tit,cap,crit,al,f)=>{const cr=crit.map(t=>({id:uid(),t})),m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};cr.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k.id]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo:'cot',caps:[cap],crit:cr,m,ob:{},ts:Date.now()})};
-  const ev=(cl,co,u,tit,tipo,caps,al,f)=>{const m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};caps.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo,caps,m,ob:{},ts:Date.now()})};
+  let sDay=12;const ses=(cl,co,u,tit,cap,crit,al,f)=>{const cr=crit.map(t=>({id:uid(),t})),m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};cr.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k.id]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo:'cot',caps:[cap],crit:cr,m,ob:{},ts:Date.now()-(sDay-=3)*864e5})};
+  const ev=(cl,co,u,tit,tipo,caps,al,f,ts)=>{const m={};al.forEach((s,i)=>{const r=f(i);if(r){m[s.id]={};caps.forEach((k,j)=>{const v=r(j);if(v)m[s.id][k]=v})}});S.evd.push({id:uid(),clases:cl,comp:co,un:u.n,p:u.p,diag:u.diag||0,tit,tipo,caps,m,ob:{},ts:ts||Date.now()})};
   S.clases.forEach((c,ci)=>{const a=AU[c.aula],cur=perDef(a),U=unis(a);
     (c.cs||CUR.ar[c.area].c).forEach((co,j)=>{const caps=(CAP[co]||[]).map((t,i)=>co+'.'+i);
       for(let p=0;p<cur;p++){const us=U.filter(u=>u.p===p&&!u.diag);
-        us.forEach((u,ui)=>ev([c.id],co,u,ui?'Producto de la unidad '+u.n:'Prácticas y sesiones de la unidad '+u.n,'esc',caps,a.al,i=>k=>{const b=[3,2,3,4,1,3,2,3,2,3,4,2][(i+ci+j)%12],v=Math.max(1,Math.min(4,b+((k+ui+p+i)%3-1)*((i+p)%2)));return['','C','B','A','AD'][v]}))}
+        us.forEach((u,ui)=>ev([c.id],co,u,ui?'Producto de la unidad '+u.n:'Prácticas y sesiones de la unidad '+u.n,'esc',caps,a.al,i=>k=>{const b=[3,2,3,4,1,3,2,3,2,3,4,2][(i+ci+j)%12],v=Math.max(1,Math.min(4,b+((k+ui+p+i)%3-1)*((i+p)%2)));return['','C','B','A','AD'][v]},Date.now()-((cur-p)*55+(1-ui)*20+5)*864e5))}
     });
   });
-  [['c1',a1],['c3',a2],['c7',a2]].forEach(([cid,a],ci)=>{const c=S.clases.find(x=>x.id===cid),u0=unis(a)[0];(c.cs||CUR.ar[c.area].c).filter(co=>!(cid==='c7'&&co!=='oral')).forEach((co,j)=>{const caps=(CAP[co]||[]).map((t,i)=>co+'.'+i);ev([cid],co,u0,j?'Situación diagnóstica '+(j+1):'Evaluación diagnóstica de entrada','esc',caps,a.al,i=>k=>['','C','B','A','AD'][Math.max(1,Math.min(4,[2,3,2,3,1,3,2,4,2,3,2,3][(i+ci+j)%12]+((k+i)%3===0?(i%2?1:-1):0)))])})});
+  [['c1',a1],['c3',a2],['c7',a2]].forEach(([cid,a],ci)=>{const c=S.clases.find(x=>x.id===cid),u0=unis(a)[0];(c.cs||CUR.ar[c.area].c).filter(co=>!(cid==='c7'&&co!=='oral')).forEach((co,j)=>{const caps=(CAP[co]||[]).map((t,i)=>co+'.'+i);ev([cid],co,u0,j?'Situación diagnóstica '+(j+1):'Evaluación diagnóstica de entrada','esc',caps,a.al,i=>k=>['','C','B','A','AD'][Math.max(1,Math.min(4,[2,3,2,3,1,3,2,4,2,3,2,3][(i+ci+j)%12]+((k+i)%3===0?(i%2?1:-1):0)))],new Date(new Date().getFullYear(),2,12+j).getTime())})});
   {const L=[['P1','Texto 1: «La chacra de mi abuelo» (cuento)','lee.0','Identifica información explícita y relevante','B'],['P2','Texto 1: «La chacra de mi abuelo» (cuento)','lee.1','Deduce el significado de expresiones por el contexto','C'],['P3','Texto 1: «La chacra de mi abuelo» (cuento)','lee.1','Deduce características y sentimientos de los personajes','A'],['P4','Texto 1: «La chacra de mi abuelo» (cuento)','lee.1','Deduce relaciones de causa y efecto','D'],['P5','Texto 1: «La chacra de mi abuelo» (cuento)','lee.2','Opina sobre el contenido del texto','B'],['P6','Texto 2: «Cuidemos el agua» (afiche)','lee.0','Identifica información explícita y relevante','C'],['P7','Texto 2: «Cuidemos el agua» (afiche)','lee.1','Deduce el propósito comunicativo del texto','A'],['P8','Texto 2: «Cuidemos el agua» (afiche)','lee.1','Deduce el tema central','B'],['P9','Texto 2: «Cuidemos el agua» (afiche)','lee.2','Opina sobre el sentido de los recursos textuales','D'],['P10','Texto 3: «El cóndor andino» (infografía)','lee.0','Identifica información explícita y relevante','A'],['P11','Texto 3: «El cóndor andino» (infografía)','lee.1','Deduce relaciones lógicas entre las ideas','C'],['P12','Texto 3: «El cóndor andino» (infografía)','lee.2','Utiliza ideas del texto para sustentar una opinión','B'],
     ['E1','Carta a la directora','esc.0','Adecúa el texto al destinatario',''],['E2','Carta a la directora','esc.0','Adecúa el texto al propósito comunicativo',''],['E3','Carta a la directora','esc.0','Usa el tipo textual y el registro pertinentes',''],['E4','Carta a la directora','esc.1','Desarrolla las ideas en torno al tema sin digresiones',''],['E5','Carta a la directora','esc.1','Relaciona las ideas con conectores y referentes',''],['E6','Carta a la directora','esc.2','Usa recursos ortográficos y de puntuación',''],['E7','Carta a la directora','esc.2','Usa recursos gramaticales que dan claridad al texto','']];
     const items=L.map(([cod,sit,cap,des,clave])=>({id:uid(),cod,sit,comp:cap.split('.')[0],cap,des,clave})),r={},OP=['A','B','C','D'],RB=['ade','par','ina'];
@@ -62,7 +62,7 @@ function SEED(){
 
 let D;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch{}
-if(!D||!D.aulas||!(D.ver>=11))D=SEED(); /* esta versión cambia el modelo de evaluación: se parte de los datos de ejemplo */
+if(!D||!D.aulas||!(D.ver>=12))D=SEED(); /* esta versión cambia el modelo de evaluación: se parte de los datos de ejemplo */
 ['xar','xco','xac','xcap','ev','cd','perSel','comp'].forEach(k=>{D[k]=D[k]||{}});D.evd=D.evd||[];D.pd=D.pd||[];D.cfg=D.cfg||{calc:'prom'};D.cfg.cot=D.cfg.cot||[1,0.75,0.5];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 
@@ -139,6 +139,7 @@ function render(){
   else if(view==='registro')renderReg(m);
   else if(view==='reportes')renderReps(m);
   else if(view==='perfil')renderPerfil(m);
+  else if(view==='alumno')renderAlu(m);
   else renderAj(m);
 }
 
@@ -147,7 +148,7 @@ function renderInicio(m){
   const w=new Date().getDay(),hoy=D.clases.filter(c=>c.dias.includes(w)).sort((a,b)=>a.ini.localeCompare(b.ini)),otras=D.clases.filter(c=>!c.dias.includes(w));
   const visto=new Set(),uno=L=>L.filter(c=>{if(!esPrim(c))return true;if(visto.has(c.aula))return false;visto.add(c.aula);return true});
   const btn=c=>{const a=aula(c.aula),p=esPrim(c),n=D.clases.filter(x=>x.aula===c.aula).length,on=sug&&(p?aula(clase().aula)===a:c.id===D.clase);return`<button class="opt ${on?'on':''}" data-go="${p&&aula(clase().aula)===a?clase().id:c.id}"><b>${esc(aulaNom(a))} · ${p?'docente de aula, '+n+' áreas':esc(areaN(c))}</b><small>${esc(ctxLine(c))} · ${c.ini}–${c.fin}${on?' · sugerida ahora':''}</small></button>`};
-  m.innerHTML=`<div class="hero"><span>Cuaderno del docente</span><h1>Registro Auxiliar de Evaluación por Competencias</h1><p>Registre las evidencias del progreso de cada estudiante en todas las áreas que enseña. El logro de cada competencia se calcula solo, desde sus capacidades.</p></div>
+  m.innerHTML=`<div class="alr"><input class="f" id="aluQ" type="search" placeholder="Buscar alumno por apellido o nombre" value="${esc(aluQ)}" aria-label="Buscar alumno" autocomplete="off"><div id="aluRes">${aluResults()}</div></div><div class="hero"><span>Cuaderno del docente</span><h1>Registro Auxiliar de Evaluación por Competencias</h1><p>Registre las evidencias del progreso de cada estudiante en todas las áreas que enseña. El logro de cada competencia se calcula solo, desde sus capacidades.</p></div>
   <h2>Hoy</h2>${uno(hoy).map(btn).join('')||'<div class="empty">No tiene clases hoy en su horario.</div>'}
   ${otras.length?`<h2 style="margin-top:18px">Otras clases</h2>${uno(otras).map(btn).join('')}`:''}
   <p class="sample">Colegios, horarios y alumnos de ejemplo.</p>`;
